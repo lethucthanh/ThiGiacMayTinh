@@ -1,0 +1,115 @@
+================================================================================
+KỊCH BẢN TRÌNH BÀY POSTER (THỜI LƯỢNG: 5 - 7 PHÚT)
+ĐỀ TÀI: NHẬN DIỆN HÀNH VI LÁI XE TỪ NHIỀU LOẠI CẢM BIẾN VÀ GÓC CAMERA
+(Identifying Driving Behavior Using Various Types of Sensors and Camera Angles)
+================================================================================
+
+--------------------------------------------------------------------------------
+PHẦN 0: MỞ ĐẦU & GIỚI THIỆU TỔNG QUAN (Khoảng 30 giây)
+[Chỉ vào Tiêu đề Poster & các thẻ KPI góc trên bên phải]
+--------------------------------------------------------------------------------
+Em xin kính chào quý Thầy/Cô và các bạn.
+Hôm nay em xin trình bày poster về đề tài: "Nhận diện hành vi lái xe từ nhiều loại cảm biến và góc camera", phục vụ cho bài toán giám sát tài xế và cảnh báo mất tập trung trong hệ thống giao thông thông minh (ADAS).
+
+Trong đề tài này, nhóm em sử dụng bộ dữ liệu chuẩn công khai Drive&Act (ICCV 2019) với quy mô 150 video (21.18 GB), đồng bộ 5 góc camera từ 3 loại cảm biến RGB, Depth và hồng ngoại IR/NIR, phân loại 34 hành vi lái xe trên tổng cộng 10,294 đoạn clip 3 giây. Kết quả tốt nhất trên tập kiểm định đạt 66.99% với mô hình 3D ResNet-18, đồng thời đã đóng gói thành phần mềm PyQt5 chạy thực tế trên video và webcam.
+
+Em xin đi lần lượt theo bố cục 3 cột từ trái sang phải của poster.
+
+--------------------------------------------------------------------------------
+CỘT 1 (XANH DƯƠNG): QUY TRÌNH, MỤC TIÊU & NGHIÊN CỨU LIÊN QUAN (Khoảng 1.5 phút)
+--------------------------------------------------------------------------------
+
+1. Quy trình nhận diện End-to-End Pipeline
+[Chỉ vào Mục 1 - Sơ đồ quy trình 6 bước]
+Hệ thống gồm 6 bước khép kín:
+- Bước 1: Đầu vào là các clip 3 giây từ 5 luồng đa cảm biến (RGB, Depth và 3 góc IR) của 15 tài xế.
+- Bước 2: Tiền xử lý lấy mẫu đều T = 8 khung hình mỗi clip, resize về 112x112, chuẩn hóa theo chuẩn ImageNet và lưu cache tensor để tối ưu tốc độ đọc đĩa.
+- Bước 3: Tăng cường dữ liệu (Augmentation) và chia tập theo phương pháp Cross-Subject (không trùng tài xế giữa Train/Val/Test) để hạn chế overfitting do mất cân bằng lớp 129.29:1.
+- Bước 4 & 5: Đưa qua các mô hình học sâu (2D CNN+LSTM, 3D CNN, Multimodal Fusion) huấn luyện bằng AMP FP16 trên GPU phổ thông GTX 1650 Ti 4GB, đi qua lớp FC, Dropout và Softmax.
+- Bước 6: Xuất nhãn trong 34 hành vi (như ngồi yên, ăn uống, dùng điện thoại...), kèm công cụ giải thích Ma trận nhầm lẫn, Grad-CAM và giao diện ứng dụng Desktop.
+
+2. Mục tiêu & Đóng góp chính
+[Chỉ vào Mục 2]
+Đề tài hướng đến 4 mục tiêu: hiểu sâu dữ liệu đa cảm biến; tổng hợp nghiên cứu liên quan; đánh giá benchmark toàn diện trên 5 độ đo (Accuracy, Macro-F1, GFLOPs, Params, Latency); và xây dựng ứng dụng thời gian thực có khả năng giải thích.
+Các đóng góp chính bao gồm: khảo sát tự động toàn bộ 150 video (0 lỗi đọc), xây dựng pipeline huấn luyện gọn nhẹ cho GPU 4GB, triển khai so sánh 4 kiến trúc học sâu và hoàn thiện ứng dụng PyQt5 xuất video gán nhãn MP4 kèm file CSV.
+
+3. Nghiên cứu liên quan & So sánh hướng tiếp cận (Related Work)
+[Chỉ vào Bảng màu ở Mục 3]
+Nhìn vào bảng so sánh các hướng tiếp cận tiêu biểu:
+- Các mô hình 2D CNN đơn khung tuy rất nhanh nhưng bỏ sót thông tin chuyển động theo thời gian.
+- Ngược lại, các mô hình 3D lớn như Drive&Act I3D hay Video Transformer / V-JEPA đạt độ chính xác cao nhưng GFLOPs rất lớn, nặng GPU và khó chạy thời gian thực trên thiết bị phổ thông.
+- Do đó, đề tài lựa chọn kết hợp họ 2D CNN+LSTM (MobileNetV3, ResNet18) và 3D CNN gọn nhẹ (R3D-18) để cân bằng tối ưu giữa độ chính xác và độ trễ; đồng thời thiết kế kiến trúc Multimodal Fusion (RGB + IR/Depth) để khắc phục điểm yếu của camera RGB khi lái xe ban đêm hoặc bị che khuất.
+
+--------------------------------------------------------------------------------
+CỘT 2 (XANH NGỌC & TÍM): DỮ LIỆU DRIVE&ACT & PHÂN TÍCH EDA (Khoảng 1.5 phút)
+--------------------------------------------------------------------------------
+
+4 & 5. Đặc trưng dữ liệu và Phân chia tập (split_0)
+[Chỉ vào Mục 4 và Mục 5]
+Bộ Drive&Act có tổng cộng 150 video (khoảng 3,419 phút tổng luồng) của 15 tài xế.
+Nhóm sử dụng mức nhãn midlevel gồm 34 lớp, chia theo chuẩn split_0 Cross-Subject với 10,294 clips:
+- Tập Train: 6,642 clips (64.5%)
+- Tập Validation: 1,430 clips (13.9%)
+- Tập Test: 2,222 clips (21.6%)
+Các luồng có độ phân giải và FPS khác nhau: Kinect Color RGB (960x540, 15 FPS), Kinect Depth (512x424, 15 FPS), và 3 góc IR ở cột A, gương chiếu hậu, vô lăng (1280x1024, 30 FPS).
+
+6. Trực quan đồng bộ 5 góc camera thực tế
+[Chỉ vào Hình 1 ở Mục 6]
+Trên hình là ảnh chụp cùng một thời điểm của tài xế vp1 trên 5 luồng:
+- Camera RGB giúp nhận diện rõ màu sắc và vật thể (như điện thoại, chai nước, sách báo).
+- Camera Depth tách biệt khoảng cách 3D giữa bàn tay và vô lăng.
+- Ba góc camera IR/NIR ghi nhận rõ khuôn mặt, tay và thao tác trong cabin ngay cả trong điều kiện thiếu sáng hoàn toàn.
+
+7. Phân bố 34 lớp hành vi & Thách thức mất cân bằng
+[Chỉ vào Biểu đồ cột ngang ở Mục 7]
+Qua phân tích EDA trên tập Train, phát hiện lớn nhất là dữ liệu mang phân bố đuôi dài (Long-tail) cực mạnh: lớp phổ biến nhất là sitting_still có tới 1,810 mẫu, trong khi lớp ít nhất là closing_door_outside chỉ có 14 mẫu — chênh lệch tới 129.29 lần.
+Đây là nguyên nhân chính gây khó khăn cho huấn luyện, buộc hệ thống phải quan tâm thêm Macro-F1, hàm mất mát có trọng số (Class-Weighted / Focal Loss) và Augmentation thay vì chỉ dựa vào Accuracy.
+
+--------------------------------------------------------------------------------
+CỘT 3 (VÀNG, ĐỎ SAN HÔ & XÁM): MÔ HÌNH, KẾT QUẢ & KẾT LUẬN (Khoảng 2 phút)
+--------------------------------------------------------------------------------
+
+8 & 9. Kiến trúc mô hình & Ứng dụng Desktop PyQt5
+[Chỉ vào Mục 8 và Mục 9]
+Về mô hình, đề tài triển khai 3 nhóm kiến trúc:
+- 2D CNN + LSTM: dùng ResNet18 hoặc MobileNetV3-Small trích xuất đặc trưng từng khung hình, đưa qua LSTM (256 ẩn) và Temporal AvgPool.
+- 3D CNN (R3D-18): tích chập 3D trực tiếp trên cả không gian và thời gian, nắm bắt tốt chuyển động tay và cơ thể.
+- Multimodal Fusion: 2 nhánh song song kết hợp RGB và IR/Depth theo cơ chế ghép đặc trưng 512 chiều (Feature Fusion) hoặc trộn xác suất (Late Fusion).
+
+Tất cả được tích hợp vào phần mềm Desktop PyQt5 gồm 7 module (Tổng quan, Video, Webcam Real-time, Mô hình, Huấn luyện GPU, Đánh giá, Lịch sử), sử dụng cửa sổ trượt Sliding Window (stride=8, làm mượt 3 bước, ngưỡng 0.35), chạy mượt trên cả video Drive&Act lẫn webcam thực tế.
+
+10. Kết quả thực nghiệm, Benchmark & Giải thích XAI
+[Chỉ vào Bảng Benchmark, Đường cong học tập, Ma trận nhầm lẫn và Grad-CAM ở Mục 10]
+Nhìn vào bảng Benchmark đo trên tập kinect_color split_0 (34 lớp, GPU GTX 1650 Ti):
+- 3D ResNet-18 (R3D-18) đạt Val Accuracy cao nhất là 66.99% ngay từ Epoch 1 (Loss 1.08), với 33.17 triệu tham số và 10.20 GFLOPs.
+- ResNet18 + LSTM đạt 66.15% tại Epoch 3, nhưng nhẹ hơn gần 2.8 lần (3.65 GFLOPs, độ trễ ~14.2 ms), rất cân bằng giữa tốc độ và độ chính xác.
+- MobileNetV3-Small + LSTM siêu nhẹ chỉ 1.81 triệu tham số, 0.48 GFLOPs (~6.5 ms/clip), tối ưu cho webcam thời gian thực.
+
+Trên biểu đồ đường cong huấn luyện 15 Epoch của ResNet18+LSTM: Train Accuracy tăng đều lên 96.85%, nhưng Val Accuracy đạt đỉnh sớm tại Epoch 3 (66.15%) rồi dao động ở vùng Overfitting (Epoch 4–15). Điều này phản ánh đúng thách thức mất cân bằng 129.29:1 và đánh giá Cross-Subject trên tài xế mới.
+
+Về khả năng giải thích (XAI):
+- Ma trận nhầm lẫn cho thấy mô hình nhận diện rất tốt các lớp rõ nét như Sitting (86%), Reading (81%), Phone (79%), nhưng hay nhầm lẫn các cặp cử chỉ có tư thế tay đưa lên miệng tương đồng như Eating và Drinking (15%–19%), hay Reading và Phone (11%).
+- Bản đồ nhiệt Grad-CAM xác nhận mô hình tập trung đúng vào vùng tay–vô lăng và vật thể tương tác chứ không học nhiễu nền.
+
+11. Kết luận & Hướng phát triển
+[Chỉ vào Mục 11]
+Tóm lại, đề tài đã hoàn thiện toàn bộ quy trình từ phân tích dữ liệu đa cảm biến, huấn luyện so sánh các kiến trúc 2D+LSTM, 3D CNN và Multimodal trên GPU 4GB, cho đến phần mềm PyQt5 nhận diện thực tế.
+Trong hướng phát triển tiếp theo, nhóm sẽ áp dụng Focal Loss / Oversampling để nâng cao Macro-F1 cho các lớp ít mẫu, huấn luyện đồng bộ đầy đủ cả 5 góc RGB+IR+Depth và mở rộng sang các kiến trúc hiện đại hơn như Video Swin, V-JEPA hoặc YOLO-Pose.
+
+Em xin cảm ơn quý Thầy/Cô và các bạn đã lắng nghe. Em rất mong nhận được các câu hỏi và góp ý ạ!
+
+================================================================================
+PHỤ LỤC: CÂU HỎI PHẢN BIỆN (Q&A) THƯỜNG GẶP & GỢI Ý TRẢ LỜI NGẮN GỌN
+================================================================================
+
+Câu 1: Tại sao Val Accuracy chỉ khoảng 66.99% và bị Overfitting ngay từ Epoch 3–4?
+-> Trả lời: Có 3 lý do chính: (1) Bài toán có tới 34 lớp hành vi rất chi tiết (fine-grained), nhiều cặp hành vi cử chỉ gần giống nhau như ăn/uống hay đọc báo/tạp chí; (2) Dữ liệu mất cân bằng cực mạnh 129.29:1 (lớp ít nhất chỉ có 14 mẫu); (3) Chia tập theo Cross-Subject (tài xế ở tập Val hoàn toàn chưa từng xuất hiện trong tập Train), nên mô hình dễ học thuộc đặc điểm riêng của tài xế tập Train sau vài epoch đầu. Nhóm đã dùng Early Stopping / lưu Best Checkpoint tại Epoch 3 và đề xuất dùng Focal Loss + Augmentation mạnh hơn ở bước tiếp theo.
+
+Câu 2: Tại sao nhóm chỉ lấy mẫu T = 8 khung hình và kích thước 112x112 thay vì full khung hình?
+-> Trả lời: Vì phần cứng thực nghiệm là GPU phổ thông GTX 1650 Ti 4GB VRAM và mục tiêu hướng đến suy luận thời gian thực. Mỗi clip dài 3 giây nên lấy mẫu đều 8 khung hình (~2.7 fps) vẫn giữ đủ diễn biến hành động tay–đầu, đồng thời kích thước 112x112 là chuẩn đầu vào của R3D-18 (Torchvision), giúp giảm VRAM, giảm GFLOPs và đạt tốc độ ~6.5–26.8 ms/clip.
+
+Câu 3: Tại sao cần nhiều cảm biến (RGB, Depth, IR) mà không dùng mỗi camera RGB?
+-> Trả lời: Camera RGB cho thông tin màu sắc và vật thể tốt vào ban ngày nhưng rất yếu khi lái xe ban đêm, ngược sáng hoặc vào hầm. Camera IR/NIR hoạt động ổn định trong bóng tối hoàn toàn, còn Depth giúp đo khoảng cách 3D tay–vô lăng, giảm nhầm lẫn khi bị che khuất góc nhìn. Kết hợp đa phương thức (Multimodal Fusion) giúp hệ thống tin cậy hơn trong thực tế.
+
+Câu 4: So sánh 2D CNN+LSTM và 3D CNN (R3D-18), nên chọn mô hình nào để triển khai thực tế?
+-> Trả lời: Tùy phần cứng triển khai. Nếu có GPU khá và ưu tiên độ chính xác cao nhất thì chọn R3D-18 (66.99%). Nếu cần cân bằng tốt giữa độ chính xác và tốc độ thì chọn ResNet18+LSTM (66.15%, nhẹ hơn 2.8 lần). Còn nếu chạy trên thiết bị biên/CPU hoặc webcam tốc độ cao thì MobileNetV3+LSTM (0.48 GFLOPs, ~6.5 ms) là lựa chọn tối ưu.

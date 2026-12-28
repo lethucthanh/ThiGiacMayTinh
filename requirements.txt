@@ -1,0 +1,20 @@
+# Giao dien Desktop Windows
+PyQt5>=5.15.9
+
+# Xu ly anh, video, khop xuong (Pose) va mat (Face Mesh)
+opencv-python>=4.8.0
+Pillow>=10.0.0
+mediapipe==0.10.21
+
+# Khoa hoc du lieu va danh gia
+numpy>=1.24.0,<2.0.0
+pandas>=2.0.0
+matplotlib>=3.7.0
+scikit-learn>=1.3.0
+PyYAML>=6.0.1
+tqdm>=4.65.0
+
+# Deep Learning (cai torch & torchvision co ho tro CUDA cho GPU NVIDIA)
+# Lenh cai dat CUDA 12.1/12.4 tu pytorch.org duoc xu ly trong qua trinh setup
+torch>=2.1.0
+torchvision>=0.16.0

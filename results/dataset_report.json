@@ -1,0 +1,959 @@
+{
+  "timestamp": "2026-12-27 20:55:36",
+  "dataset_root": "D:\\thi giac may tinh\\Driver_Behavior_Recognition\\dataset",
+  "total_size_bytes": 22741807139,
+  "total_size_human": "21.18 GB",
+  "total_videos": 150,
+  "total_corrupted_videos": 0,
+  "num_classes_midlevel_split0": 34,
+  "modalities": {
+    "RGB": [
+      "kinect_color"
+    ],
+    "IR": [
+      "a_column_driver",
+      "inner_mirror",
+      "steering_wheel"
+    ],
+    "Depth": [
+      "kinect_depth_mp4"
+    ],
+    "Skeleton": [],
+    "Annotations": [
+      "activities_3s"
+    ]
+  },
+  "video_streams": [
+    {
+      "folder": "a_column_driver",
+      "modality": "IR (NIR)",
+      "view": "A-Column Driver",
+      "video_count": 30,
+      "subject_count": 15,
+      "subjects": [
+        "vp1",
+        "vp10",
+        "vp11",
+        "vp12",
+        "vp13",
+        "vp14",
+        "vp15",
+        "vp2",
+        "vp3",
+        "vp4",
+        "vp5",
+        "vp6",
+        "vp7",
+        "vp8",
+        "vp9"
+      ],
+      "total_size_bytes": 2648300656,
+      "total_size_human": "2.47 GB",
+      "resolutions": {
+        "1280x1024": 30
+      },
+      "fps_values": {
+        "30.0": 30
+      },
+      "total_frames": 1226800,
+      "total_duration_min": 681.56,
+      "corrupted_count": 0,
+      "corrupted_videos": []
+    },
+    {
+      "folder": "inner_mirror",
+      "modality": "IR (NIR)",
+      "view": "Inner Mirror",
+      "video_count": 30,
+      "subject_count": 15,
+      "subjects": [
+        "vp1",
+        "vp10",
+        "vp11",
+        "vp12",
+        "vp13",
+        "vp14",
+        "vp15",
+        "vp2",
+        "vp3",
+        "vp4",
+        "vp5",
+        "vp6",
+        "vp7",
+        "vp8",
+        "vp9"
+      ],
+      "total_size_bytes": 2193435885,
+      "total_size_human": "2.04 GB",
+      "resolutions": {
+        "1280x1024": 30
+      },
+      "fps_values": {
+        "30.0": 30
+      },
+      "total_frames": 1223826,
+      "total_duration_min": 679.9,
+      "corrupted_count": 0,
+      "corrupted_videos": []
+    },
+    {
+      "folder": "kinect_color",
+      "modality": "RGB",
+      "view": "Top-Right (Kinect v2 Color)",
+      "video_count": 30,
+      "subject_count": 15,
+      "subjects": [
+        "vp1",
+        "vp10",
+        "vp11",
+        "vp12",
+        "vp13",
+        "vp14",
+        "vp15",
+        "vp2",
+        "vp3",
+        "vp4",
+        "vp5",
+        "vp6",
+        "vp7",
+        "vp8",
+        "vp9"
+      ],
+      "total_size_bytes": 5245437933,
+      "total_size_human": "4.89 GB",
+      "resolutions": {
+        "960x540": 30
+      },
+      "fps_values": {
+        "15.0": 30
+      },
+      "total_frames": 618105,
+      "total_duration_min": 686.78,
+      "corrupted_count": 0,
+      "corrupted_videos": []
+    },
+    {
+      "folder": "kinect_depth_mp4",
+      "modality": "Depth",
+      "view": "Top-Right (Kinect v2 Depth)",
+      "video_count": 30,
+      "subject_count": 15,
+      "subjects": [
+        "vp1",
+        "vp10",
+        "vp11",
+        "vp12",
+        "vp13",
+        "vp14",
+        "vp15",
+        "vp2",
+        "vp3",
+        "vp4",
+        "vp5",
+        "vp6",
+        "vp7",
+        "vp8",
+        "vp9"
+      ],
+      "total_size_bytes": 9718438774,
+      "total_size_human": "9.05 GB",
+      "resolutions": {
+        "512x424": 30
+      },
+      "fps_values": {
+        "30.0": 30
+      },
+      "total_frames": 1236228,
+      "total_duration_min": 686.79,
+      "corrupted_count": 0,
+      "corrupted_videos": []
+    },
+    {
+      "folder": "steering_wheel",
+      "modality": "IR (NIR)",
+      "view": "Steering Wheel",
+      "video_count": 30,
+      "subject_count": 15,
+      "subjects": [
+        "vp1",
+        "vp10",
+        "vp11",
+        "vp12",
+        "vp13",
+        "vp14",
+        "vp15",
+        "vp2",
+        "vp3",
+        "vp4",
+        "vp5",
+        "vp6",
+        "vp7",
+        "vp8",
+        "vp9"
+      ],
+      "total_size_bytes": 2863396282,
+      "total_size_human": "2.67 GB",
+      "resolutions": {
+        "1280x1024": 30
+      },
+      "fps_values": {
+        "30.0": 30
+      },
+      "total_frames": 1230719,
+      "total_duration_min": 683.73,
+      "corrupted_count": 0,
+      "corrupted_videos": []
+    }
+  ],
+  "annotations": {
+    "total_csv_files": 240,
+    "total_size_bytes": 72797609,
+    "total_size_human": "69.43 MB",
+    "streams": {
+      "a_column_co_driver": {
+        "csv_count": 30,
+        "matching_video_dir": null,
+        "midlevel_split_0": {
+          "train": {
+            "rows": 6642,
+            "num_classes": 34,
+            "participants": [
+              "1",
+              "10",
+              "12",
+              "2",
+              "3",
+              "4",
+              "6",
+              "7",
+              "8",
+              "9"
+            ],
+            "null_rows": 0,
+            "bad_frame_ranges": 0,
+            "missing_videos": 0
+          },
+          "val": {
+            "rows": 1430,
+            "num_classes": 33,
+            "participants": [
+              "14",
+              "15"
+            ],
+            "null_rows": 0,
+            "bad_frame_ranges": 0,
+            "missing_videos": 0
+          },
+          "test": {
+            "rows": 2222,
+            "num_classes": 34,
+            "participants": [
+              "11",
+              "13",
+              "5"
+            ],
+            "null_rows": 0,
+            "bad_frame_ranges": 0,
+            "missing_videos": 0
+          }
+        },
+        "train_split_0_class_count": 34,
+        "train_split_0_top_5": [
+          [
+            "sitting_still",
+            1810
+          ],
+          [
+            "fetching_an_object",
+            497
+          ],
+          [
+            "eating",
+            493
+          ],
+          [
+            "placing_an_object",
+            463
+          ],
+          [
+            "reading_magazine",
+            424
+          ]
+        ],
+        "train_split_0_bottom_5": [
+          [
+            "putting_laptop_into_backpack",
+            22
+          ],
+          [
+            "opening_door_outside",
+            20
+          ],
+          [
+            "closing_door_inside",
+            20
+          ],
+          [
+            "taking_laptop_from_backpack",
+            16
+          ],
+          [
+            "closing_door_outside",
+            14
+          ]
+        ]
+      },
+      "a_column_driver": {
+        "csv_count": 30,
+        "matching_video_dir": "a_column_driver",
+        "midlevel_split_0": {
+          "train": {
+            "rows": 6642,
+            "num_classes": 34,
+            "participants": [
+              "1",
+              "10",
+              "12",
+              "2",
+              "3",
+              "4",
+              "6",
+              "7",
+              "8",
+              "9"
+            ],
+            "null_rows": 0,
+            "bad_frame_ranges": 0,
+            "missing_videos": 0
+          },
+          "val": {
+            "rows": 1430,
+            "num_classes": 33,
+            "participants": [
+              "14",
+              "15"
+            ],
+            "null_rows": 0,
+            "bad_frame_ranges": 0,
+            "missing_videos": 0
+          },
+          "test": {
+            "rows": 2222,
+            "num_classes": 34,
+            "participants": [
+              "11",
+              "13",
+              "5"
+            ],
+            "null_rows": 0,
+            "bad_frame_ranges": 0,
+            "missing_videos": 0
+          }
+        },
+        "train_split_0_class_count": 34,
+        "train_split_0_top_5": [
+          [
+            "sitting_still",
+            1810
+          ],
+          [
+            "fetching_an_object",
+            497
+          ],
+          [
+            "eating",
+            493
+          ],
+          [
+            "placing_an_object",
+            463
+          ],
+          [
+            "reading_magazine",
+            424
+          ]
+        ],
+        "train_split_0_bottom_5": [
+          [
+            "putting_laptop_into_backpack",
+            22
+          ],
+          [
+            "opening_door_outside",
+            20
+          ],
+          [
+            "closing_door_inside",
+            20
+          ],
+          [
+            "taking_laptop_from_backpack",
+            16
+          ],
+          [
+            "closing_door_outside",
+            14
+          ]
+        ]
+      },
+      "ceiling": {
+        "csv_count": 30,
+        "matching_video_dir": null,
+        "midlevel_split_0": {
+          "train": {
+            "rows": 6642,
+            "num_classes": 34,
+            "participants": [
+              "1",
+              "10",
+              "12",
+              "2",
+              "3",
+              "4",
+              "6",
+              "7",
+              "8",
+              "9"
+            ],
+            "null_rows": 0,
+            "bad_frame_ranges": 44,
+            "missing_videos": 0
+          },
+          "val": {
+            "rows": 1430,
+            "num_classes": 33,
+            "participants": [
+              "14",
+              "15"
+            ],
+            "null_rows": 0,
+            "bad_frame_ranges": 0,
+            "missing_videos": 0
+          },
+          "test": {
+            "rows": 2222,
+            "num_classes": 34,
+            "participants": [
+              "11",
+              "13",
+              "5"
+            ],
+            "null_rows": 0,
+            "bad_frame_ranges": 0,
+            "missing_videos": 0
+          }
+        },
+        "train_split_0_class_count": 34,
+        "train_split_0_top_5": [
+          [
+            "sitting_still",
+            1810
+          ],
+          [
+            "fetching_an_object",
+            497
+          ],
+          [
+            "eating",
+            493
+          ],
+          [
+            "placing_an_object",
+            463
+          ],
+          [
+            "reading_magazine",
+            424
+          ]
+        ],
+        "train_split_0_bottom_5": [
+          [
+            "putting_laptop_into_backpack",
+            22
+          ],
+          [
+            "opening_door_outside",
+            20
+          ],
+          [
+            "closing_door_inside",
+            20
+          ],
+          [
+            "taking_laptop_from_backpack",
+            16
+          ],
+          [
+            "closing_door_outside",
+            14
+          ]
+        ]
+      },
+      "inner_mirror": {
+        "csv_count": 30,
+        "matching_video_dir": "inner_mirror",
+        "midlevel_split_0": {
+          "train": {
+            "rows": 6642,
+            "num_classes": 34,
+            "participants": [
+              "1",
+              "10",
+              "12",
+              "2",
+              "3",
+              "4",
+              "6",
+              "7",
+              "8",
+              "9"
+            ],
+            "null_rows": 0,
+            "bad_frame_ranges": 0,
+            "missing_videos": 0
+          },
+          "val": {
+            "rows": 1430,
+            "num_classes": 33,
+            "participants": [
+              "14",
+              "15"
+            ],
+            "null_rows": 0,
+            "bad_frame_ranges": 0,
+            "missing_videos": 0
+          },
+          "test": {
+            "rows": 2222,
+            "num_classes": 34,
+            "participants": [
+              "11",
+              "13",
+              "5"
+            ],
+            "null_rows": 0,
+            "bad_frame_ranges": 0,
+            "missing_videos": 0
+          }
+        },
+        "train_split_0_class_count": 34,
+        "train_split_0_top_5": [
+          [
+            "sitting_still",
+            1810
+          ],
+          [
+            "fetching_an_object",
+            497
+          ],
+          [
+            "eating",
+            493
+          ],
+          [
+            "placing_an_object",
+            463
+          ],
+          [
+            "reading_magazine",
+            424
+          ]
+        ],
+        "train_split_0_bottom_5": [
+          [
+            "putting_laptop_into_backpack",
+            22
+          ],
+          [
+            "opening_door_outside",
+            20
+          ],
+          [
+            "closing_door_inside",
+            20
+          ],
+          [
+            "taking_laptop_from_backpack",
+            16
+          ],
+          [
+            "closing_door_outside",
+            14
+          ]
+        ]
+      },
+      "kinect_color": {
+        "csv_count": 30,
+        "matching_video_dir": "kinect_color",
+        "midlevel_split_0": {
+          "train": {
+            "rows": 6642,
+            "num_classes": 34,
+            "participants": [
+              "1",
+              "10",
+              "12",
+              "2",
+              "3",
+              "4",
+              "6",
+              "7",
+              "8",
+              "9"
+            ],
+            "null_rows": 0,
+            "bad_frame_ranges": 0,
+            "missing_videos": 0
+          },
+          "val": {
+            "rows": 1430,
+            "num_classes": 33,
+            "participants": [
+              "14",
+              "15"
+            ],
+            "null_rows": 0,
+            "bad_frame_ranges": 0,
+            "missing_videos": 0
+          },
+          "test": {
+            "rows": 2222,
+            "num_classes": 34,
+            "participants": [
+              "11",
+              "13",
+              "5"
+            ],
+            "null_rows": 0,
+            "bad_frame_ranges": 0,
+            "missing_videos": 0
+          }
+        },
+        "train_split_0_class_count": 34,
+        "train_split_0_top_5": [
+          [
+            "sitting_still",
+            1810
+          ],
+          [
+            "fetching_an_object",
+            497
+          ],
+          [
+            "eating",
+            493
+          ],
+          [
+            "placing_an_object",
+            463
+          ],
+          [
+            "reading_magazine",
+            424
+          ]
+        ],
+        "train_split_0_bottom_5": [
+          [
+            "putting_laptop_into_backpack",
+            22
+          ],
+          [
+            "opening_door_outside",
+            20
+          ],
+          [
+            "closing_door_inside",
+            20
+          ],
+          [
+            "taking_laptop_from_backpack",
+            16
+          ],
+          [
+            "closing_door_outside",
+            14
+          ]
+        ]
+      },
+      "kinect_depth": {
+        "csv_count": 30,
+        "matching_video_dir": "kinect_depth_mp4",
+        "midlevel_split_0": {
+          "train": {
+            "rows": 6642,
+            "num_classes": 34,
+            "participants": [
+              "1",
+              "10",
+              "12",
+              "2",
+              "3",
+              "4",
+              "6",
+              "7",
+              "8",
+              "9"
+            ],
+            "null_rows": 0,
+            "bad_frame_ranges": 0,
+            "missing_videos": 0
+          },
+          "val": {
+            "rows": 1430,
+            "num_classes": 33,
+            "participants": [
+              "14",
+              "15"
+            ],
+            "null_rows": 0,
+            "bad_frame_ranges": 0,
+            "missing_videos": 0
+          },
+          "test": {
+            "rows": 2222,
+            "num_classes": 34,
+            "participants": [
+              "11",
+              "13",
+              "5"
+            ],
+            "null_rows": 0,
+            "bad_frame_ranges": 0,
+            "missing_videos": 0
+          }
+        },
+        "train_split_0_class_count": 34,
+        "train_split_0_top_5": [
+          [
+            "sitting_still",
+            1810
+          ],
+          [
+            "fetching_an_object",
+            497
+          ],
+          [
+            "eating",
+            493
+          ],
+          [
+            "placing_an_object",
+            463
+          ],
+          [
+            "reading_magazine",
+            424
+          ]
+        ],
+        "train_split_0_bottom_5": [
+          [
+            "putting_laptop_into_backpack",
+            22
+          ],
+          [
+            "opening_door_outside",
+            20
+          ],
+          [
+            "closing_door_inside",
+            20
+          ],
+          [
+            "taking_laptop_from_backpack",
+            16
+          ],
+          [
+            "closing_door_outside",
+            14
+          ]
+        ]
+      },
+      "kinect_ir": {
+        "csv_count": 30,
+        "matching_video_dir": null,
+        "midlevel_split_0": {
+          "train": {
+            "rows": 6642,
+            "num_classes": 34,
+            "participants": [
+              "1",
+              "10",
+              "12",
+              "2",
+              "3",
+              "4",
+              "6",
+              "7",
+              "8",
+              "9"
+            ],
+            "null_rows": 0,
+            "bad_frame_ranges": 0,
+            "missing_videos": 0
+          },
+          "val": {
+            "rows": 1430,
+            "num_classes": 33,
+            "participants": [
+              "14",
+              "15"
+            ],
+            "null_rows": 0,
+            "bad_frame_ranges": 0,
+            "missing_videos": 0
+          },
+          "test": {
+            "rows": 2222,
+            "num_classes": 34,
+            "participants": [
+              "11",
+              "13",
+              "5"
+            ],
+            "null_rows": 0,
+            "bad_frame_ranges": 0,
+            "missing_videos": 0
+          }
+        },
+        "train_split_0_class_count": 34,
+        "train_split_0_top_5": [
+          [
+            "sitting_still",
+            1810
+          ],
+          [
+            "fetching_an_object",
+            497
+          ],
+          [
+            "eating",
+            493
+          ],
+          [
+            "placing_an_object",
+            463
+          ],
+          [
+            "reading_magazine",
+            424
+          ]
+        ],
+        "train_split_0_bottom_5": [
+          [
+            "putting_laptop_into_backpack",
+            22
+          ],
+          [
+            "opening_door_outside",
+            20
+          ],
+          [
+            "closing_door_inside",
+            20
+          ],
+          [
+            "taking_laptop_from_backpack",
+            16
+          ],
+          [
+            "closing_door_outside",
+            14
+          ]
+        ]
+      },
+      "steering_wheel": {
+        "csv_count": 30,
+        "matching_video_dir": "steering_wheel",
+        "midlevel_split_0": {
+          "train": {
+            "rows": 6642,
+            "num_classes": 34,
+            "participants": [
+              "1",
+              "10",
+              "12",
+              "2",
+              "3",
+              "4",
+              "6",
+              "7",
+              "8",
+              "9"
+            ],
+            "null_rows": 0,
+            "bad_frame_ranges": 0,
+            "missing_videos": 0
+          },
+          "val": {
+            "rows": 1430,
+            "num_classes": 33,
+            "participants": [
+              "14",
+              "15"
+            ],
+            "null_rows": 0,
+            "bad_frame_ranges": 0,
+            "missing_videos": 0
+          },
+          "test": {
+            "rows": 2222,
+            "num_classes": 34,
+            "participants": [
+              "11",
+              "13",
+              "5"
+            ],
+            "null_rows": 0,
+            "bad_frame_ranges": 0,
+            "missing_videos": 0
+          }
+        },
+        "train_split_0_class_count": 34,
+        "train_split_0_top_5": [
+          [
+            "sitting_still",
+            1810
+          ],
+          [
+            "fetching_an_object",
+            497
+          ],
+          [
+            "eating",
+            493
+          ],
+          [
+            "placing_an_object",
+            463
+          ],
+          [
+            "reading_magazine",
+            424
+          ]
+        ],
+        "train_split_0_bottom_5": [
+          [
+            "putting_laptop_into_backpack",
+            22
+          ],
+          [
+            "opening_door_outside",
+            20
+          ],
+          [
+            "closing_door_inside",
+            20
+          ],
+          [
+            "taking_laptop_from_backpack",
+            16
+          ],
+          [
+            "closing_door_outside",
+            14
+          ]
+        ]
+      }
+    }
+  }
+}

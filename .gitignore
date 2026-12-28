@@ -1,0 +1,37 @@
+# Python & Virtual Environment
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.pytest_cache/
+
+# Dataset & Large Media Files (vuot gioi han 100MB cua GitHub)
+dataset/
+custom_dataset/
+*.rar
+*.zip
+*.7z
+*.tar
+*.gz
+*.mp4
+*.avi
+*.mov
+*.mkv
+
+# Model Weights & Cache
+checkpoints/*.pt
+checkpoints/*.pth
+models/trained_models/**/*.pth
+models/trained_models/**/*.pt
+results/clip_cache/
+*.npy
+*.npz
+
+# Runtime logs & local state
+logs/*.log
+results/app_state.json
+results/datasets_registry.json
+.DS_Store
+Thumbs.db

@@ -1,0 +1,20 @@
+{
+  "version": "model_v1",
+  "saved_at": "2026-12-28 15:22:30",
+  "model_name": "resnet18_lstm",
+  "modality": "kinect_color",
+  "num_classes": 34,
+  "clip_len": 8,
+  "frame_size": 112,
+  "best_epoch": 6,
+  "best_val_accuracy": 0.5308,
+  "dataset_info": {
+    "dataset_root": "D:\\thi giac may tinh\\dataset",
+    "modality": "kinect_color",
+    "split_strategy": "80% Training-pool (10 Train + 2 Val subjects) / 20% Testing (3 unseen subjects)",
+    "train_samples": 6642,
+    "val_samples": 1430,
+    "test_samples": 2222,
+    "total_train_sec": 2996.11
+  }
+}

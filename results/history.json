@@ -1,0 +1,1059 @@
+[
+  {
+    "id": "20261228135318",
+    "timestamp": "2026-12-28 13:53:18",
+    "mode": "Video",
+    "source": "D:\\thi giac may tinh\\dataset\\inner_mirror\\vp3\\run1b_2018-05-08-08-46-01.ids_1.mp4",
+    "top_behavior": "opening_laptop",
+    "avg_confidence": 18.93,
+    "num_segments": 98,
+    "segments": [
+      {
+        "activity": "opening_door_inside",
+        "start_sec": 0.0,
+        "end_sec": 10.4,
+        "start_str": "00:00.00",
+        "end_str": "00:10.40",
+        "confidence": 14.41
+      },
+      {
+        "activity": "opening_laptop",
+        "start_sec": 10.67,
+        "end_sec": 11.2,
+        "start_str": "00:10.67",
+        "end_str": "00:11.20",
+        "confidence": 13.95
+      },
+      {
+        "activity": "taking_off_jacket",
+        "start_sec": 11.47,
+        "end_sec": 13.07,
+        "start_str": "00:11.47",
+        "end_str": "00:13.07",
+        "confidence": 27.16
+      },
+      {
+        "activity": "opening_laptop",
+        "start_sec": 13.33,
+        "end_sec": 14.4,
+        "start_str": "00:13.33",
+        "end_str": "00:14.40",
+        "confidence": 17.97
+      },
+      {
+        "activity": "taking_off_jacket",
+        "start_sec": 14.67,
+        "end_sec": 15.2,
+        "start_str": "00:14.67",
+        "end_str": "00:15.20",
+        "confidence": 21.78
+      },
+      {
+        "activity": "opening_door_inside",
+        "start_sec": 15.47,
+        "end_sec": 16.8,
+        "start_str": "00:15.47",
+        "end_str": "00:16.80",
+        "confidence": 16.27
+      },
+      {
+        "activity": "putting_laptop_into_backpack",
+        "start_sec": 17.07,
+        "end_sec": 17.07,
+        "start_str": "00:17.07",
+        "end_str": "00:17.07",
+        "confidence": 12.32
+      },
+      {
+        "activity": "taking_off_jacket",
+        "start_sec": 17.33,
+        "end_sec": 17.6,
+        "start_str": "00:17.33",
+        "end_str": "00:17.60",
+        "confidence": 14.98
+      },
+      {
+        "activity": "opening_laptop",
+        "start_sec": 17.87,
+        "end_sec": 189.87,
+        "start_str": "00:17.87",
+        "end_str": "03:09.87",
+        "confidence": 21.41
+      },
+      {
+        "activity": "opening_door_inside",
+        "start_sec": 190.13,
+        "end_sec": 190.93,
+        "start_str": "03:10.13",
+        "end_str": "03:10.93",
+        "confidence": 16.96
+      },
+      {
+        "activity": "opening_laptop",
+        "start_sec": 191.2,
+        "end_sec": 191.73,
+        "start_str": "03:11.20",
+        "end_str": "03:11.73",
+        "confidence": 16.42
+      },
+      {
+        "activity": "opening_door_inside",
+        "start_sec": 192.0,
+        "end_sec": 192.53,
+        "start_str": "03:12.00",
+        "end_str": "03:12.53",
+        "confidence": 15.44
+      },
+      {
+        "activity": "opening_laptop",
+        "start_sec": 192.8,
+        "end_sec": 196.0,
+        "start_str": "03:12.80",
+        "end_str": "03:16.00",
+        "confidence": 18.24
+      },
+      {
+        "activity": "opening_door_inside",
+        "start_sec": 196.27,
+        "end_sec": 197.07,
+        "start_str": "03:16.27",
+        "end_str": "03:17.07",
+        "confidence": 16.43
+      },
+      {
+        "activity": "opening_laptop",
+        "start_sec": 197.33,
+        "end_sec": 204.0,
+        "start_str": "03:17.33",
+        "end_str": "03:24.00",
+        "confidence": 16.17
+      },
+      {
+        "activity": "opening_door_inside",
+        "start_sec": 204.27,
+        "end_sec": 205.6,
+        "start_str": "03:24.27",
+        "end_str": "03:25.60",
+        "confidence": 16.35
+      },
+      {
+        "activity": "opening_laptop",
+        "start_sec": 205.87,
+        "end_sec": 208.27,
+        "start_str": "03:25.87",
+        "end_str": "03:28.27",
+        "confidence": 16.54
+      },
+      {
+        "activity": "opening_door_inside",
+        "start_sec": 208.53,
+        "end_sec": 208.8,
+        "start_str": "03:28.53",
+        "end_str": "03:28.80",
+        "confidence": 16.23
+      },
+      {
+        "activity": "opening_laptop",
+        "start_sec": 209.07,
+        "end_sec": 320.0,
+        "start_str": "03:29.07",
+        "end_str": "05:20.00",
+        "confidence": 20.26
+      },
+      {
+        "activity": "taking_off_jacket",
+        "start_sec": 320.27,
+        "end_sec": 320.8,
+        "start_str": "05:20.27",
+        "end_str": "05:20.80",
+        "confidence": 17.26
+      },
+      {
+        "activity": "fetching_an_object",
+        "start_sec": 321.07,
+        "end_sec": 321.33,
+        "start_str": "05:21.07",
+        "end_str": "05:21.33",
+        "confidence": 14.47
+      },
+      {
+        "activity": "taking_off_jacket",
+        "start_sec": 321.6,
+        "end_sec": 323.47,
+        "start_str": "05:21.60",
+        "end_str": "05:23.47",
+        "confidence": 20.87
+      },
+      {
+        "activity": "opening_door_inside",
+        "start_sec": 323.73,
+        "end_sec": 323.73,
+        "start_str": "05:23.73",
+        "end_str": "05:23.73",
+        "confidence": 13.32
+      },
+      {
+        "activity": "taking_off_jacket",
+        "start_sec": 324.0,
+        "end_sec": 324.27,
+        "start_str": "05:24.00",
+        "end_str": "05:24.27",
+        "confidence": 16.29
+      },
+      {
+        "activity": "fastening_seat_belt",
+        "start_sec": 324.53,
+        "end_sec": 325.33,
+        "start_str": "05:24.53",
+        "end_str": "05:25.33",
+        "confidence": 21.33
+      },
+      {
+        "activity": "taking_off_jacket",
+        "start_sec": 325.6,
+        "end_sec": 330.4,
+        "start_str": "05:25.60",
+        "end_str": "05:30.40",
+        "confidence": 24.1
+      },
+      {
+        "activity": "opening_door_inside",
+        "start_sec": 330.67,
+        "end_sec": 330.67,
+        "start_str": "05:30.67",
+        "end_str": "05:30.67",
+        "confidence": 16.6
+      },
+      {
+        "activity": "opening_laptop",
+        "start_sec": 330.93,
+        "end_sec": 331.47,
+        "start_str": "05:30.93",
+        "end_str": "05:31.47",
+        "confidence": 16.9
+      },
+      {
+        "activity": "opening_door_inside",
+        "start_sec": 331.73,
+        "end_sec": 331.73,
+        "start_str": "05:31.73",
+        "end_str": "05:31.73",
+        "confidence": 12.37
+      },
+      {
+        "activity": "taking_off_jacket",
+        "start_sec": 332.0,
+        "end_sec": 332.27,
+        "start_str": "05:32.00",
+        "end_str": "05:32.27",
+        "confidence": 13.05
+      },
+      {
+        "activity": "opening_laptop",
+        "start_sec": 332.53,
+        "end_sec": 332.53,
+        "start_str": "05:32.53",
+        "end_str": "05:32.53",
+        "confidence": 11.74
+      },
+      {
+        "activity": "taking_off_jacket",
+        "start_sec": 332.8,
+        "end_sec": 333.33,
+        "start_str": "05:32.80",
+        "end_str": "05:33.33",
+        "confidence": 15.35
+      },
+      {
+        "activity": "opening_door_inside",
+        "start_sec": 333.6,
+        "end_sec": 334.4,
+        "start_str": "05:33.60",
+        "end_str": "05:34.40",
+        "confidence": 14.12
+      },
+      {
+        "activity": "opening_laptop",
+        "start_sec": 334.67,
+        "end_sec": 335.2,
+        "start_str": "05:34.67",
+        "end_str": "05:35.20",
+        "confidence": 11.54
+      },
+      {
+        "activity": "opening_door_inside",
+        "start_sec": 335.47,
+        "end_sec": 335.73,
+        "start_str": "05:35.47",
+        "end_str": "05:35.73",
+        "confidence": 12.02
+      },
+      {
+        "activity": "opening_laptop",
+        "start_sec": 336.0,
+        "end_sec": 336.8,
+        "start_str": "05:36.00",
+        "end_str": "05:36.80",
+        "confidence": 14.57
+      },
+      {
+        "activity": "opening_door_inside",
+        "start_sec": 337.07,
+        "end_sec": 337.33,
+        "start_str": "05:37.07",
+        "end_str": "05:37.33",
+        "confidence": 14.66
+      },
+      {
+        "activity": "opening_laptop",
+        "start_sec": 337.6,
+        "end_sec": 337.6,
+        "start_str": "05:37.60",
+        "end_str": "05:37.60",
+        "confidence": 12.98
+      },
+      {
+        "activity": "placing_an_object",
+        "start_sec": 337.87,
+        "end_sec": 338.13,
+        "start_str": "05:37.87",
+        "end_str": "05:38.13",
+        "confidence": 18.39
+      },
+      {
+        "activity": "taking_off_jacket",
+        "start_sec": 338.4,
+        "end_sec": 338.93,
+        "start_str": "05:38.40",
+        "end_str": "05:38.93",
+        "confidence": 15.71
+      },
+      {
+        "activity": "opening_laptop",
+        "start_sec": 339.2,
+        "end_sec": 394.4,
+        "start_str": "05:39.20",
+        "end_str": "06:34.40",
+        "confidence": 21.53
+      },
+      {
+        "activity": "opening_door_inside",
+        "start_sec": 394.67,
+        "end_sec": 394.93,
+        "start_str": "06:34.67",
+        "end_str": "06:34.93",
+        "confidence": 13.96
+      },
+      {
+        "activity": "opening_laptop",
+        "start_sec": 395.2,
+        "end_sec": 416.27,
+        "start_str": "06:35.20",
+        "end_str": "06:56.27",
+        "confidence": 21.79
+      },
+      {
+        "activity": "taking_off_jacket",
+        "start_sec": 416.53,
+        "end_sec": 416.53,
+        "start_str": "06:56.53",
+        "end_str": "06:56.53",
+        "confidence": 14.13
+      },
+      {
+        "activity": "opening_laptop",
+        "start_sec": 416.8,
+        "end_sec": 417.6,
+        "start_str": "06:56.80",
+        "end_str": "06:57.60",
+        "confidence": 14.07
+      },
+      {
+        "activity": "taking_off_jacket",
+        "start_sec": 417.87,
+        "end_sec": 418.4,
+        "start_str": "06:57.87",
+        "end_str": "06:58.40",
+        "confidence": 13.78
+      },
+      {
+        "activity": "opening_laptop",
+        "start_sec": 418.67,
+        "end_sec": 425.07,
+        "start_str": "06:58.67",
+        "end_str": "07:05.07",
+        "confidence": 24.04
+      },
+      {
+        "activity": "placing_an_object",
+        "start_sec": 425.33,
+        "end_sec": 425.6,
+        "start_str": "07:05.33",
+        "end_str": "07:05.60",
+        "confidence": 13.82
+      },
+      {
+        "activity": "taking_off_jacket",
+        "start_sec": 425.87,
+        "end_sec": 426.93,
+        "start_str": "07:05.87",
+        "end_str": "07:06.93",
+        "confidence": 17.97
+      },
+      {
+        "activity": "opening_laptop",
+        "start_sec": 427.2,
+        "end_sec": 428.53,
+        "start_str": "07:07.20",
+        "end_str": "07:08.53",
+        "confidence": 15.98
+      },
+      {
+        "activity": "placing_an_object",
+        "start_sec": 428.8,
+        "end_sec": 428.8,
+        "start_str": "07:08.80",
+        "end_str": "07:08.80",
+        "confidence": 13.0
+      },
+      {
+        "activity": "opening_laptop",
+        "start_sec": 429.07,
+        "end_sec": 445.33,
+        "start_str": "07:09.07",
+        "end_str": "07:25.33",
+        "confidence": 30.1
+      },
+      {
+        "activity": "putting_laptop_into_backpack",
+        "start_sec": 445.6,
+        "end_sec": 446.93,
+        "start_str": "07:25.60",
+        "end_str": "07:26.93",
+        "confidence": 16.31
+      },
+      {
+        "activity": "placing_an_object",
+        "start_sec": 447.2,
+        "end_sec": 448.0,
+        "start_str": "07:27.20",
+        "end_str": "07:28.00",
+        "confidence": 17.55
+      },
+      {
+        "activity": "opening_laptop",
+        "start_sec": 448.27,
+        "end_sec": 449.87,
+        "start_str": "07:28.27",
+        "end_str": "07:29.87",
+        "confidence": 22.01
+      },
+      {
+        "activity": "putting_laptop_into_backpack",
+        "start_sec": 450.13,
+        "end_sec": 450.67,
+        "start_str": "07:30.13",
+        "end_str": "07:30.67",
+        "confidence": 23.1
+      },
+      {
+        "activity": "opening_laptop",
+        "start_sec": 450.93,
+        "end_sec": 453.33,
+        "start_str": "07:30.93",
+        "end_str": "07:33.33",
+        "confidence": 29.94
+      },
+      {
+        "activity": "placing_an_object",
+        "start_sec": 453.6,
+        "end_sec": 454.67,
+        "start_str": "07:33.60",
+        "end_str": "07:34.67",
+        "confidence": 27.83
+      },
+      {
+        "activity": "opening_laptop",
+        "start_sec": 454.93,
+        "end_sec": 454.93,
+        "start_str": "07:34.93",
+        "end_str": "07:34.93",
+        "confidence": 16.79
+      },
+      {
+        "activity": "placing_an_object",
+        "start_sec": 455.2,
+        "end_sec": 455.73,
+        "start_str": "07:35.20",
+        "end_str": "07:35.73",
+        "confidence": 21.29
+      },
+      {
+        "activity": "fetching_an_object",
+        "start_sec": 456.0,
+        "end_sec": 456.0,
+        "start_str": "07:36.00",
+        "end_str": "07:36.00",
+        "confidence": 17.03
+      },
+      {
+        "activity": "placing_an_object",
+        "start_sec": 456.27,
+        "end_sec": 456.8,
+        "start_str": "07:36.27",
+        "end_str": "07:36.80",
+        "confidence": 15.06
+      },
+      {
+        "activity": "fetching_an_object",
+        "start_sec": 457.07,
+        "end_sec": 457.87,
+        "start_str": "07:37.07",
+        "end_str": "07:37.87",
+        "confidence": 19.78
+      },
+      {
+        "activity": "placing_an_object",
+        "start_sec": 458.13,
+        "end_sec": 461.07,
+        "start_str": "07:38.13",
+        "end_str": "07:41.07",
+        "confidence": 18.27
+      },
+      {
+        "activity": "opening_laptop",
+        "start_sec": 461.33,
+        "end_sec": 462.4,
+        "start_str": "07:41.33",
+        "end_str": "07:42.40",
+        "confidence": 18.12
+      },
+      {
+        "activity": "placing_an_object",
+        "start_sec": 462.67,
+        "end_sec": 465.6,
+        "start_str": "07:42.67",
+        "end_str": "07:45.60",
+        "confidence": 17.99
+      },
+      {
+        "activity": "fetching_an_object",
+        "start_sec": 465.87,
+        "end_sec": 466.13,
+        "start_str": "07:45.87",
+        "end_str": "07:46.13",
+        "confidence": 19.25
+      },
+      {
+        "activity": "placing_an_object",
+        "start_sec": 466.4,
+        "end_sec": 467.2,
+        "start_str": "07:46.40",
+        "end_str": "07:47.20",
+        "confidence": 18.66
+      },
+      {
+        "activity": "fetching_an_object",
+        "start_sec": 467.47,
+        "end_sec": 468.53,
+        "start_str": "07:47.47",
+        "end_str": "07:48.53",
+        "confidence": 16.06
+      },
+      {
+        "activity": "opening_laptop",
+        "start_sec": 468.8,
+        "end_sec": 469.33,
+        "start_str": "07:48.80",
+        "end_str": "07:49.33",
+        "confidence": 15.15
+      },
+      {
+        "activity": "fetching_an_object",
+        "start_sec": 469.6,
+        "end_sec": 470.4,
+        "start_str": "07:49.60",
+        "end_str": "07:50.40",
+        "confidence": 20.82
+      },
+      {
+        "activity": "opening_laptop",
+        "start_sec": 470.67,
+        "end_sec": 473.33,
+        "start_str": "07:50.67",
+        "end_str": "07:53.33",
+        "confidence": 17.04
+      },
+      {
+        "activity": "placing_an_object",
+        "start_sec": 473.6,
+        "end_sec": 474.4,
+        "start_str": "07:53.60",
+        "end_str": "07:54.40",
+        "confidence": 18.13
+      },
+      {
+        "activity": "opening_laptop",
+        "start_sec": 474.67,
+        "end_sec": 475.2,
+        "start_str": "07:54.67",
+        "end_str": "07:55.20",
+        "confidence": 20.16
+      },
+      {
+        "activity": "placing_an_object",
+        "start_sec": 475.47,
+        "end_sec": 475.47,
+        "start_str": "07:55.47",
+        "end_str": "07:55.47",
+        "confidence": 20.46
+      },
+      {
+        "activity": "fetching_an_object",
+        "start_sec": 475.73,
+        "end_sec": 476.27,
+        "start_str": "07:55.73",
+        "end_str": "07:56.27",
+        "confidence": 20.1
+      },
+      {
+        "activity": "opening_laptop",
+        "start_sec": 476.53,
+        "end_sec": 481.6,
+        "start_str": "07:56.53",
+        "end_str": "08:01.60",
+        "confidence": 21.05
+      },
+      {
+        "activity": "placing_an_object",
+        "start_sec": 481.87,
+        "end_sec": 481.87,
+        "start_str": "08:01.87",
+        "end_str": "08:01.87",
+        "confidence": 18.63
+      },
+      {
+        "activity": "fetching_an_object",
+        "start_sec": 482.13,
+        "end_sec": 482.13,
+        "start_str": "08:02.13",
+        "end_str": "08:02.13",
+        "confidence": 15.6
+      },
+      {
+        "activity": "placing_an_object",
+        "start_sec": 482.4,
+        "end_sec": 482.67,
+        "start_str": "08:02.40",
+        "end_str": "08:02.67",
+        "confidence": 15.34
+      },
+      {
+        "activity": "opening_laptop",
+        "start_sec": 482.93,
+        "end_sec": 490.67,
+        "start_str": "08:02.93",
+        "end_str": "08:10.67",
+        "confidence": 32.13
+      },
+      {
+        "activity": "opening_door_inside",
+        "start_sec": 490.93,
+        "end_sec": 492.53,
+        "start_str": "08:10.93",
+        "end_str": "08:12.53",
+        "confidence": 20.99
+      },
+      {
+        "activity": "fetching_an_object",
+        "start_sec": 492.8,
+        "end_sec": 493.6,
+        "start_str": "08:12.80",
+        "end_str": "08:13.60",
+        "confidence": 18.55
+      },
+      {
+        "activity": "opening_laptop",
+        "start_sec": 493.87,
+        "end_sec": 499.2,
+        "start_str": "08:13.87",
+        "end_str": "08:19.20",
+        "confidence": 25.81
+      },
+      {
+        "activity": "fetching_an_object",
+        "start_sec": 499.47,
+        "end_sec": 500.0,
+        "start_str": "08:19.47",
+        "end_str": "08:20.00",
+        "confidence": 22.48
+      },
+      {
+        "activity": "placing_an_object",
+        "start_sec": 500.27,
+        "end_sec": 500.27,
+        "start_str": "08:20.27",
+        "end_str": "08:20.27",
+        "confidence": 20.13
+      },
+      {
+        "activity": "opening_laptop",
+        "start_sec": 500.53,
+        "end_sec": 504.8,
+        "start_str": "08:20.53",
+        "end_str": "08:24.80",
+        "confidence": 28.87
+      },
+      {
+        "activity": "fetching_an_object",
+        "start_sec": 505.07,
+        "end_sec": 508.0,
+        "start_str": "08:25.07",
+        "end_str": "08:28.00",
+        "confidence": 27.32
+      },
+      {
+        "activity": "opening_laptop",
+        "start_sec": 508.27,
+        "end_sec": 521.6,
+        "start_str": "08:28.27",
+        "end_str": "08:41.60",
+        "confidence": 25.21
+      },
+      {
+        "activity": "fetching_an_object",
+        "start_sec": 521.87,
+        "end_sec": 522.13,
+        "start_str": "08:41.87",
+        "end_str": "08:42.13",
+        "confidence": 16.27
+      },
+      {
+        "activity": "opening_laptop",
+        "start_sec": 522.4,
+        "end_sec": 526.13,
+        "start_str": "08:42.40",
+        "end_str": "08:46.13",
+        "confidence": 20.74
+      },
+      {
+        "activity": "opening_door_inside",
+        "start_sec": 526.4,
+        "end_sec": 527.2,
+        "start_str": "08:46.40",
+        "end_str": "08:47.20",
+        "confidence": 18.32
+      },
+      {
+        "activity": "taking_off_jacket",
+        "start_sec": 527.47,
+        "end_sec": 530.4,
+        "start_str": "08:47.47",
+        "end_str": "08:50.40",
+        "confidence": 24.31
+      },
+      {
+        "activity": "opening_door_inside",
+        "start_sec": 530.67,
+        "end_sec": 530.67,
+        "start_str": "08:50.67",
+        "end_str": "08:50.67",
+        "confidence": 14.42
+      },
+      {
+        "activity": "opening_laptop",
+        "start_sec": 530.93,
+        "end_sec": 574.93,
+        "start_str": "08:50.93",
+        "end_str": "09:34.93",
+        "confidence": 37.71
+      },
+      {
+        "activity": "fetching_an_object",
+        "start_sec": 575.2,
+        "end_sec": 575.47,
+        "start_str": "09:35.20",
+        "end_str": "09:35.47",
+        "confidence": 21.07
+      },
+      {
+        "activity": "opening_laptop",
+        "start_sec": 575.73,
+        "end_sec": 610.67,
+        "start_str": "09:35.73",
+        "end_str": "10:10.67",
+        "confidence": 32.02
+      },
+      {
+        "activity": "placing_an_object",
+        "start_sec": 610.93,
+        "end_sec": 622.93,
+        "start_str": "10:10.93",
+        "end_str": "10:22.93",
+        "confidence": 40.34
+      }
+    ],
+    "output_video": "",
+    "csv_path": ""
+  },
+  {
+    "id": "20261228131417",
+    "timestamp": "2026-12-28 13:14:17",
+    "mode": "Video",
+    "source": "D:\\thi giac may tinh\\Driver_Behavior_Recognition\\dataset\\a_column_driver\\vp3\\run1b_2018-05-08-08-46-01.ids_5.mp4",
+    "top_behavior": "sitting_still",
+    "avg_confidence": 42.12,
+    "num_segments": 1,
+    "segments": [
+      {
+        "activity": "sitting_still",
+        "start_sec": 0.0,
+        "end_sec": 137.6,
+        "start_str": "00:00.00",
+        "end_str": "02:17.60",
+        "confidence": 42.12
+      }
+    ],
+    "output_video": "",
+    "csv_path": ""
+  },
+  {
+    "id": "20261227210605",
+    "timestamp": "2026-12-27 21:06:05",
+    "mode": "Video",
+    "source": "D:\\thi giac may tinh\\Driver_Behavior_Recognition\\dataset\\kinect_depth_mp4\\vp5\\run1_2018-05-22-15-10-41.kinect_depth.mp4",
+    "top_behavior": "sitting_still",
+    "avg_confidence": 54.47,
+    "num_segments": 1,
+    "segments": [
+      {
+        "activity": "sitting_still",
+        "start_sec": 0.0,
+        "end_sec": 1777.07,
+        "start_str": "00:00.00",
+        "end_str": "29:37.07",
+        "confidence": 54.47
+      }
+    ],
+    "output_video": "",
+    "csv_path": ""
+  },
+  {
+    "id": "20261227210409",
+    "timestamp": "2026-12-27 21:04:09",
+    "mode": "Webcam",
+    "source": "Camera 0",
+    "top_behavior": "sitting_still",
+    "avg_confidence": 46.71,
+    "num_segments": 23,
+    "segments": [
+      {
+        "activity": "sitting_still",
+        "start_str": "21:03:58",
+        "end_str": "21:03:58",
+        "start_sec": 0.42,
+        "end_sec": 0.42,
+        "confidence": 51.04
+      },
+      {
+        "activity": "sitting_still",
+        "start_str": "21:03:58",
+        "end_str": "21:03:58",
+        "start_sec": 0.82,
+        "end_sec": 0.82,
+        "confidence": 49.18
+      },
+      {
+        "activity": "sitting_still",
+        "start_str": "21:03:58",
+        "end_str": "21:03:58",
+        "start_sec": 1.21,
+        "end_sec": 1.21,
+        "confidence": 49.61
+      },
+      {
+        "activity": "sitting_still",
+        "start_str": "21:03:59",
+        "end_str": "21:03:59",
+        "start_sec": 1.61,
+        "end_sec": 1.61,
+        "confidence": 49.18
+      },
+      {
+        "activity": "sitting_still",
+        "start_str": "21:03:59",
+        "end_str": "21:03:59",
+        "start_sec": 2.01,
+        "end_sec": 2.01,
+        "confidence": 47.22
+      },
+      {
+        "activity": "sitting_still",
+        "start_str": "21:03:59",
+        "end_str": "21:03:59",
+        "start_sec": 2.41,
+        "end_sec": 2.41,
+        "confidence": 47.61
+      },
+      {
+        "activity": "sitting_still",
+        "start_str": "21:04:00",
+        "end_str": "21:04:00",
+        "start_sec": 2.93,
+        "end_sec": 2.93,
+        "confidence": 46.88
+      },
+      {
+        "activity": "sitting_still",
+        "start_str": "21:04:01",
+        "end_str": "21:04:01",
+        "start_sec": 3.45,
+        "end_sec": 3.45,
+        "confidence": 48.37
+      },
+      {
+        "activity": "sitting_still",
+        "start_str": "21:04:01",
+        "end_str": "21:04:01",
+        "start_sec": 3.98,
+        "end_sec": 3.98,
+        "confidence": 46.9
+      },
+      {
+        "activity": "sitting_still",
+        "start_str": "21:04:02",
+        "end_str": "21:04:02",
+        "start_sec": 4.52,
+        "end_sec": 4.52,
+        "confidence": 46.0
+      },
+      {
+        "activity": "sitting_still",
+        "start_str": "21:04:02",
+        "end_str": "21:04:02",
+        "start_sec": 5.05,
+        "end_sec": 5.05,
+        "confidence": 46.42
+      },
+      {
+        "activity": "sitting_still",
+        "start_str": "21:04:03",
+        "end_str": "21:04:03",
+        "start_sec": 5.6,
+        "end_sec": 5.6,
+        "confidence": 46.29
+      },
+      {
+        "activity": "sitting_still",
+        "start_str": "21:04:03",
+        "end_str": "21:04:03",
+        "start_sec": 6.12,
+        "end_sec": 6.12,
+        "confidence": 46.66
+      },
+      {
+        "activity": "sitting_still",
+        "start_str": "21:04:04",
+        "end_str": "21:04:04",
+        "start_sec": 6.65,
+        "end_sec": 6.65,
+        "confidence": 45.57
+      },
+      {
+        "activity": "sitting_still",
+        "start_str": "21:04:04",
+        "end_str": "21:04:04",
+        "start_sec": 7.17,
+        "end_sec": 7.17,
+        "confidence": 46.34
+      },
+      {
+        "activity": "sitting_still",
+        "start_str": "21:04:05",
+        "end_str": "21:04:05",
+        "start_sec": 7.72,
+        "end_sec": 7.72,
+        "confidence": 46.47
+      },
+      {
+        "activity": "sitting_still",
+        "start_str": "21:04:05",
+        "end_str": "21:04:05",
+        "start_sec": 8.27,
+        "end_sec": 8.27,
+        "confidence": 45.89
+      },
+      {
+        "activity": "sitting_still",
+        "start_str": "21:04:06",
+        "end_str": "21:04:06",
+        "start_sec": 8.79,
+        "end_sec": 8.79,
+        "confidence": 44.95
+      },
+      {
+        "activity": "sitting_still",
+        "start_str": "21:04:06",
+        "end_str": "21:04:06",
+        "start_sec": 9.32,
+        "end_sec": 9.32,
+        "confidence": 45.51
+      },
+      {
+        "activity": "sitting_still",
+        "start_str": "21:04:07",
+        "end_str": "21:04:07",
+        "start_sec": 9.87,
+        "end_sec": 9.87,
+        "confidence": 44.76
+      },
+      {
+        "activity": "sitting_still",
+        "start_str": "21:04:07",
+        "end_str": "21:04:07",
+        "start_sec": 10.39,
+        "end_sec": 10.39,
+        "confidence": 45.03
+      },
+      {
+        "activity": "sitting_still",
+        "start_str": "21:04:08",
+        "end_str": "21:04:08",
+        "start_sec": 10.94,
+        "end_sec": 10.94,
+        "confidence": 44.16
+      },
+      {
+        "activity": "sitting_still",
+        "start_str": "21:04:09",
+        "end_str": "21:04:09",
+        "start_sec": 11.47,
+        "end_sec": 11.47,
+        "confidence": 44.37
+      }
+    ],
+    "output_video": "",
+    "csv_path": ""
+  },
+  {
+    "id": "20261227205250",
+    "timestamp": "2026-12-27 20:52:50",
+    "mode": "Video",
+    "source": "D:\\thi giac may tinh\\Driver_Behavior_Recognition\\exports\\phase2_test_clip_10s.mp4",
+    "top_behavior": "sitting_still",
+    "avg_confidence": 31.63,
+    "num_segments": 1,
+    "segments": [
+      {
+        "activity": "sitting_still",
+        "start_sec": 0.0,
+        "end_sec": 9.6,
+        "start_str": "00:00.00",
+        "end_str": "00:09.60",
+        "confidence": 31.63
+      }
+    ],
+    "output_video": "D:\\thi giac may tinh\\Driver_Behavior_Recognition\\exports\\phase2_detected_sample.mp4",
+    "csv_path": "D:\\thi giac may tinh\\Driver_Behavior_Recognition\\exports\\phase2_detected_sample.csv"
+  }
+]

@@ -1,0 +1,40 @@
+project:
+  name: Driver Behavior Recognition System
+  title_vi: Nhận diện hành vi tài xế từ dữ liệu đa phương thức và đa góc nhìn
+  title_en: Identifying Driving Behavior Using Various Types of Sensors and Camera
+    Angles
+  version: 1.0.0
+paths:
+  dataset_root: D:/thi giac may tinh/dataset
+  annotations_dir: D:/thi giac may tinh/dataset/activities_3s
+  models_dir: models
+  checkpoints_dir: checkpoints
+  results_dir: results
+  exports_dir: exports
+  assets_dir: assets
+  logs_dir: logs
+dataset:
+  default_modality: kinect_color
+  available_modalities:
+  - kinect_color
+  - a_column_driver
+  - inner_mirror
+  - steering_wheel
+  - kinect_depth_mp4
+  annotation_level: midlevel
+  split_id: 0
+  clip_len: 8
+  frame_size: 112
+training:
+  default_model: resnet18_lstm
+  epochs: 15
+  batch_size: 8
+  learning_rate: 0.0003
+  num_workers: 2
+  use_amp: true
+  seed: 42
+inference:
+  device: auto
+  sliding_window_stride: 8
+  smoothing_window: 3
+  confidence_threshold: 0.50

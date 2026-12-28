@@ -1,0 +1,24 @@
+==================================================================================
+BAO CAO KHAO SAT DATASET DRIVE&ACT (OPENCV + PANDAS)
+Thoi gian      : 2026-12-27 20:55:36
+Duong dan      : D:\thi giac may tinh\Driver_Behavior_Recognition\dataset
+Tong dung luong: 21.18 GB
+Tong so video  : 150 (Loi doc OpenCV: 0)
+So lop hanh vi : 34 lop (midlevel split_0)
+==================================================================================
+
+1. CHI TIET CAC LUONG VIDEO (KIEM TRA BANG OPENCV)
+Thu muc            | Loai      | Video | Do phan giai   | FPS      | Thoi luong | Loi
+----------------------------------------------------------------------------------
+a_column_driver    | IR (NIR)  |    30 | 1280x1024      | 30.0     |   681.6 ph |   0
+inner_mirror       | IR (NIR)  |    30 | 1280x1024      | 30.0     |   679.9 ph |   0
+kinect_color       | RGB       |    30 | 960x540        | 15.0     |   686.8 ph |   0
+kinect_depth_mp4   | Depth     |    30 | 512x424        | 30.0     |   686.8 ph |   0
+steering_wheel     | IR (NIR)  |    30 | 1280x1024      | 30.0     |   683.7 ph |   0
+
+2. CHI TIET ANNOTATION MIDLEVEL SPLIT_0 (PANDAS)
+  - a_column_driver  -> a_column_driver  | Train: 6642 (34 lop) | Val: 1430 | Test: 2222 | Thieu video: 0
+  - inner_mirror     -> inner_mirror     | Train: 6642 (34 lop) | Val: 1430 | Test: 2222 | Thieu video: 0
+  - kinect_color     -> kinect_color     | Train: 6642 (34 lop) | Val: 1430 | Test: 2222 | Thieu video: 0
+  - kinect_depth     -> kinect_depth_mp4 | Train: 6642 (34 lop) | Val: 1430 | Test: 2222 | Thieu video: 0
+  - steering_wheel   -> steering_wheel   | Train: 6642 (34 lop) | Val: 1430 | Test: 2222 | Thieu video: 0

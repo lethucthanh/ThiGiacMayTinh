@@ -1,0 +1,20 @@
+{
+  "num_classes": 34,
+  "train_samples": 6642,
+  "val_samples": 1430,
+  "test_samples": 2222,
+  "most_frequent_class": {
+    "name": "sitting_still",
+    "count": 1810
+  },
+  "least_frequent_class": {
+    "name": "closing_door_outside",
+    "count": 14
+  },
+  "imbalance_ratio": 129.29,
+  "outputs": {
+    "class_distribution_csv": "D:\\thi giac may tinh\\Driver_Behavior_Recognition\\results\\eda\\class_distribution_split0.csv",
+    "class_distribution_png": "D:\\thi giac may tinh\\Driver_Behavior_Recognition\\results\\eda\\class_distribution_train.png",
+    "multimodal_grid_png": "D:\\thi giac may tinh\\Driver_Behavior_Recognition\\results\\eda\\multimodal_samples_grid.png"
+  }
+}

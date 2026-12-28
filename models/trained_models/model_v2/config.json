@@ -1,0 +1,20 @@
+{
+  "version": "model_v2",
+  "saved_at": "2026-12-28 15:41:46",
+  "model_name": "mobilenetv3_lstm",
+  "modality": "kinect_color",
+  "num_classes": 34,
+  "clip_len": 8,
+  "frame_size": 96,
+  "best_epoch": 2,
+  "best_val_accuracy": 0.125,
+  "dataset_info": {
+    "dataset_root": "D:\\thi giac may tinh\\dataset",
+    "modality": "kinect_color",
+    "split_strategy": "80% Training-pool (10 Train + 2 Val subjects) / 20% Testing (3 unseen subjects)",
+    "train_samples": 160,
+    "val_samples": 48,
+    "test_samples": 48,
+    "total_train_sec": 1.83
+  }
+}

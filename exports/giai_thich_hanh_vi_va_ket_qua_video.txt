@@ -1,0 +1,225 @@
+================================================================================
+TÀI LIỆU GIẢI THÍCH TOÀN BỘ 34 HÀNH VI TÀI XẾ (DRIVE&ACT)
+VÀ PHÂN TÍCH CHI TIẾT KẾT QUẢ NHẬN DIỆN VIDEO / WEBCAM
+================================================================================
+Dự án     : Driver Behavior Recognition System (Đề tài số 34)
+Dataset   : Drive&Act (ICCV 2019) - Phân cấp midlevel (split_0)
+Ngày tạo  : 2026-12-28
+--------------------------------------------------------------------------------
+
+PHẦN 1: GIẢI THÍCH CHI TIẾT TOÀN BỘ 34 LỚP HÀNH VI TÀI XẾ TRONG HỆ THỐNG
+--------------------------------------------------------------------------------
+Trong bộ dữ liệu Drive&Act (midlevel split_0), hệ thống phân loại 34 hành vi
+phổ biến của tài xế trong khoang lái (đặc biệt ở chế độ lái xe tự động/bán tự
+động). Dưới đây là ý nghĩa tiếng Việt, nhóm hành vi và số lượng mẫu thực tế
+(Train / Val / Test / Tổng):
+
+[NHÓM A: TƯ THẾ NGỒI & QUAN SÁT]
+ 1. sitting_still (Train: 1810 | Val: 280 | Test: 707 | Tổng: 2797)
+    -> Ngồi yên trên ghế lái, không thực hiện thao tác phụ nào rõ rệt.
+       (Đây là lớp chiếm tỷ lệ lớn nhất: 27.3% tập Train).
+
+ 2. looking_or_moving_around (e.g. searching) (Train: 74 | Val: 11 | Test: 17 | Tổng: 102)
+    -> Nhìn quanh hoặc xoay người tìm kiếm đồ vật trong khoang xe.
+
+[NHÓM B: SỬ DỤNG ĐIỆN THOẠI & THIẾT BỊ ĐIỆN TỬ TRÊN XE]
+ 3. interacting_with_phone (Train: 323 | Val: 65 | Test: 83 | Tổng: 471)
+    -> Thao tác trên điện thoại (nhắn tin, lướt màn hình, bấm số).
+
+ 4. talking_on_phone (Train: 212 | Val: 62 | Test: 85 | Tổng: 359)
+    -> Nghe hoặc gọi điện thoại (áp điện thoại lên tai để trò chuyện).
+
+ 5. using_multimedia_display (Train: 318 | Val: 56 | Test: 100 | Tổng: 474)
+    -> Thao tác với màn hình giải trí / bảng điều khiển trung tâm của xe.
+
+ 6. pressing_automation_button (Train: 177 | Val: 35 | Test: 60 | Tổng: 272)
+    -> Nhấn nút bật/tắt chế độ lái tự động trên xe.
+
+ 7. working_on_laptop (Train: 303 | Val: 37 | Test: 52 | Tổng: 392)
+    -> Làm việc, gõ phím trên máy tính xách tay (laptop) trong xe.
+
+ 8. opening_laptop (Train: 29 | Val: 11 | Test: 16 | Tổng: 56)
+    -> Mở nắp màn hình laptop.
+
+ 9. closing_laptop (Train: 26 | Val: 7 | Test: 7 | Tổng: 40)
+    -> Gập/đóng nắp màn hình laptop.
+
+[NHÓM C: ĐỌC & VIẾT]
+10. reading_magazine (Train: 424 | Val: 122 | Test: 115 | Tổng: 661)
+    -> Đọc tạp chí.
+
+11. reading_newspaper (Train: 314 | Val: 114 | Test: 152 | Tổng: 580)
+    -> Đọc báo giấy.
+
+12. writing (Train: 196 | Val: 46 | Test: 53 | Tổng: 295)
+    -> Viết tay (ghi chép trên giấy/sổ).
+
+[NHÓM D: ĂN UỐNG]
+13. eating (Train: 493 | Val: 149 | Test: 235 | Tổng: 877)
+    -> Ăn đồ ăn trong xe.
+
+14. drinking (Train: 113 | Val: 22 | Test: 24 | Tổng: 159)
+    -> Uống nước từ chai/cốc.
+
+15. preparing_food (Train: 39 | Val: 6 | Test: 16 | Tổng: 61)
+    -> Chuẩn bị đồ ăn (mở gói, lấy thức ăn ra trước khi ăn).
+
+16. opening_bottle (Train: 69 | Val: 18 | Test: 32 | Tổng: 119)
+    -> Mở nắp chai nước.
+
+17. closing_bottle (Train: 63 | Val: 15 | Test: 20 | Tổng: 98)
+    -> Đóng/vặn chặt nắp chai nước.
+
+[NHÓM E: CẦM NẮM, CẤT LẤY ĐỒ VẬT & BA LÔ]
+18. fetching_an_object (Train: 497 | Val: 111 | Test: 148 | Tổng: 756)
+    -> Với tay lấy một đồ vật nào đó trong xe (ghế phụ, hộc đồ...).
+
+19. placing_an_object (Train: 463 | Val: 103 | Test: 122 | Tổng: 688)
+    -> Đặt/cất một đồ vật xuống vị trí trong xe.
+
+20. opening_backpack (Train: 22 | Val: 0 | Test: 5 | Tổng: 27)
+    -> Mở khóa/mở ba lô.
+
+21. taking_laptop_from_backpack (Train: 16 | Val: 1 | Test: 2 | Tổng: 19)
+    -> Lấy laptop ra khỏi ba lô.
+
+22. putting_laptop_into_backpack (Train: 22 | Val: 2 | Test: 2 | Tổng: 26)
+    -> Cất laptop vào trong ba lô.
+
+[NHÓM F: TRANG PHỤC & DÂY AN TOÀN]
+23. fastening_seat_belt (Train: 124 | Val: 15 | Test: 20 | Tổng: 159)
+    -> Thắt/cài dây an toàn.
+
+24. unfastening_seat_belt (Train: 62 | Val: 9 | Test: 18 | Tổng: 89)
+    -> Tháo dây an toàn.
+
+25. putting_on_jacket (Train: 139 | Val: 42 | Test: 53 | Tổng: 234)
+    -> Mặc áo khoác.
+
+26. taking_off_jacket (Train: 84 | Val: 31 | Test: 23 | Tổng: 138)
+    -> Cởi áo khoác.
+
+27. putting_on_sunglasses (Train: 53 | Val: 15 | Test: 6 | Tổng: 74)
+    -> Đeo kính râm.
+
+28. taking_off_sunglasses (Train: 44 | Val: 14 | Test: 8 | Tổng: 66)
+    -> Tháo kính râm.
+
+[NHÓM G: RA VÀO XE & ĐÓNG/MỞ CỬA XE]
+29. entering_car (Train: 26 | Val: 6 | Test: 9 | Tổng: 41)
+    -> Bước vào trong xe và ngồi vào ghế lái.
+
+30. exiting_car (Train: 28 | Val: 7 | Test: 8 | Tổng: 43)
+    -> Rời ghế lái và bước ra khỏi xe.
+
+31. opening_door_inside (Train: 25 | Val: 6 | Test: 8 | Tổng: 39)
+    -> Mở cửa xe từ phía bên trong.
+
+32. closing_door_inside (Train: 20 | Val: 4 | Test: 6 | Tổng: 30)
+    -> Đóng cửa xe từ phía bên trong.
+
+33. opening_door_outside (Train: 20 | Val: 4 | Test: 6 | Tổng: 30)
+    -> Mở cửa xe từ phía bên ngoài.
+
+34. closing_door_outside (Train: 14 | Val: 4 | Test: 4 | Tổng: 22)
+    -> Đóng cửa xe từ phía bên ngoài (lớp ít mẫu nhất trong tập Train).
+
+
+================================================================================
+PHẦN 2: GIẢI THÍCH CÁC CỘT TRONG BẢNG KẾT QUẢ (TRANG 7 - QUẢN LÝ KẾT QUẢ)
+================================================================================
+- Ngày thực hiện : Thời điểm hoàn tất phiên nhận diện (YYYY-MM-DD HH:MM:SS).
+- Chế độ         : "Video" (nhận diện từ tệp video có sẵn) hoặc "Webcam"
+                   (nhận diện trực tiếp theo thời gian thực từ camera).
+- Nguồn đầu vào  : Đường dẫn tệp video hoặc tên camera (ví dụ: Camera 0).
+- Hành vi chính  : Nhãn hành vi xuất hiện nhiều nhất trong toàn bộ phiên đo.
+- Độ tin cậy TB  : Giá trị xác suất trung bình (%) mà mô hình AI dự đoán cho
+                   các đoạn hành vi (tính sau Softmax và làm mượt cửa sổ trượt).
+- Video kết quả  : Tên file video đã xuất có gắn nhãn dự đoán trực tiếp lên
+                   khung hình (nếu chỉ bấm "Bắt đầu nhận diện" mà không bấm
+                   "Xuất video kết quả" thì cột này hiển thị "—").
+
+
+================================================================================
+PHẦN 3: PHÂN TÍCH CHI TIẾT 4 KẾT QUẢ VIDEO & WEBCAM THỰC TẾ ĐÃ CHẠY
+================================================================================
+
+1. PHIÊN #1 — [2026-12-28 13:14:17] (Chế độ: Video)
+   - Nguồn đầu vào : dataset\a_column_driver\vp3\run1b_2018-05-08-08-46-01.ids_5.mp4
+   - Loại cảm biến : Camera hồng ngoại IR (góc trụ A phía tài xế)
+   - Kết quả AI    : sitting_still (Ngồi yên) | Thời lượng: 00:00.00 -> 02:17.60
+   - Độ tin cậy TB : 42.12%
+   - Video xuất    : Không xuất video (chỉ chạy nhận diện xem trực tiếp)
+   - Nhận xét      : Video đầu vào là ảnh hồng ngoại IR góc trụ A (khác góc nhìn
+                     và khác loại cảm biến so với mô hình đang nạp được train trên
+                     RGB kinect_color), nên xảy ra hiện tượng lệch miền dữ liệu
+                     (Domain Shift / Cross-view), làm độ tin cậy ở mức trung bình
+                     (42.12%) và mô hình thiên về dự đoán lớp đa số sitting_still.
+
+2. PHIÊN #2 — [2026-12-27 21:06:05] (Chế độ: Video)
+   - Nguồn đầu vào : dataset\kinect_depth_mp4\vp5\run1_2018-05-22-15-10-41.kinect_depth.mp4
+   - Loại cảm biến : Video chiều sâu Depth (Kinect v2 Depth MP4)
+   - Kết quả AI    : sitting_still (Ngồi yên) | Thời lượng: 00:00.00 -> 29:37.07
+   - Độ tin cậy TB : 54.47%
+   - Video xuất    : Không xuất video
+   - Nhận xét      : Video dài gần 30 phút thuộc dạng ảnh chiều sâu (Depth - thang
+                     xám theo khoảng cách), nhưng được đưa vào mô hình huấn luyện
+                     trên ảnh màu RGB. Do khác hoàn toàn bản chất tín hiệu ảnh,
+                     mô hình chủ yếu dự đoán lớp phổ biến nhất (sitting_still).
+                     Để nhận diện đúng video Depth, cần huấn luyện riêng mô hình
+                     cho modality "kinect_depth_mp4" ở Trang 5.
+
+3. PHIÊN #3 — [2026-12-27 21:04:09] (Chế độ: Webcam)
+   - Nguồn đầu vào : Camera 0 (Webcam trực tiếp trên máy tính)
+   - Kết quả AI    : sitting_still (Ngồi yên) | 23 cửa sổ trượt liên tiếp (11.47 giây)
+   - Độ tin cậy TB : 46.71% (dao động từ 44.16% đến 51.04%)
+   - Video xuất    : Không ghi video
+   - Nhận xét      : Hệ thống đọc webcam và chạy Sliding Window ổn định, không
+                     giật treo. Người dùng ngồi trước webcam nên dự đoán
+                     sitting_still là hợp lý với tư thế ngồi yên. Tuy nhiên góc
+                     webcam trước mặt khác với góc Kinect trên-phải trong xe.
+
+4. PHIÊN #4 — [2026-12-27 20:52:50] (Chế độ: Video)
+   - Nguồn đầu vào : exports\phase2_test_clip_10s.mp4 (10 giây đầu của kinect_color/vp5)
+   - Loại cảm biến : Video RGB (Kinect Color — đúng loại dữ liệu của mô hình)
+   - Kết quả AI    : sitting_still (Ngồi yên) | Thời lượng: 00:00.00 -> 00:09.60
+   - Độ tin cậy TB : 31.63%
+   - Video xuất    : exports\phase2_detected_sample.mp4
+   - File CSV xuất : exports\phase2_detected_sample.csv
+   - Nhận xét      : Đây là đoạn kiểm thử chuẩn cùng phương thức RGB từ tài xế
+                     chưa từng gặp trong tập Train (vp5). Mô hình hoạt động đúng
+                     quy trình Sliding Window và xuất thành công cả video gắn nhãn
+                     lẫn file CSV.
+
+
+================================================================================
+PHẦN 4: TẠI SAO CẢ 4 PHIÊN ĐỀU RA "sitting_still" & CÁCH CẢI THIỆN ĐỘ CHÍNH XÁC
+================================================================================
+Có 3 nguyên nhân khoa học rất rõ ràng (rất giá trị để đưa vào Chương 5 báo cáo):
+
+1. Mất cân bằng dữ liệu nghiêm trọng (Class Imbalance = 129.29 : 1):
+   - Lớp sitting_still chiếm 1,810 mẫu trong khi nhiều lớp chỉ có 14–29 mẫu.
+   - Khi huấn luyện ít mẫu/ít epoch, mạng nơ-ron có xu hướng "an toàn" là dự đoán
+     sitting_still để giảm nhanh hàm mất mát.
+
+2. Số lượng mẫu & epoch của mô hình thử nghiệm ban đầu còn nhỏ:
+   - Checkpoint đầu tiên chỉ huấn luyện nhanh trên tập con (240 mẫu, 3 epoch)
+     nên mạng chưa đủ thời gian học đặc trưng phân biệt cả 34 hành vi.
+
+3. Lệch phương thức và góc camera (Cross-Modality / Cross-View):
+   - Mô hình train trên RGB (kinect_color) nhưng khi test lại mở video IR
+     (a_column_driver) và video Depth (kinect_depth_mp4).
+
+-> CÁCH KHẮC PHỤC ĐỂ NHẬN DIỆN CHÍNH XÁC ĐA DẠNG HÀNH VI:
+   1. Vào Trang 5 (Huấn luyện Mô hình):
+      - Chọn đúng loại dữ liệu muốn nhận diện (ví dụ: RGB - Kinect Color).
+      - Đặt Epochs = 10 đến 15, Batch Size = 16, Giới hạn mẫu Train = 0 (dùng
+        toàn bộ 6,642 mẫu).
+      - Bật "Disk Cache Clip" (để từ Epoch 2 chạy siêu nhanh) và bật "Cân bằng lớp"
+        (Class-Weighted Loss để chống thiên vị sitting_still).
+   2. Khi thử nghiệm ở Trang 2 (Nhận diện Video):
+      - Dùng đúng video cùng loại cảm biến với mô hình đã huấn luyện (ví dụ: mô hình
+        RGB thì mở video trong dataset\kinect_color\vp5\ hoặc vp11\, vp13\).
+      - Nếu muốn nhận diện video IR hoặc Depth, hãy huấn luyện checkpoint tương ứng
+        cho luồng IR/Depth đó rồi nạp ở Trang 4.
+================================================================================

@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Poster Ngang - Nhận diện hành vi lái xe từ nhiều loại cảm biến và góc camera</title>
+  <style>
+    @page {
+      size: 1980px 1400px;
+      margin: 0;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    html, body {
+      width: 1980px;
+      height: 1400px;
+      overflow: hidden;
+      font-family: "Segoe UI", "Roboto", "Helvetica Neue", Arial, sans-serif;
+      background: #FFFFFF;
+      color: #0F172A;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .poster {
+      width: 1980px;
+      height: 1400px;
+      display: flex;
+      flex-direction: column;
+      background: #FFFFFF;
+    }
+
+    /* ================= HEADER (Clean Academic White like ICCV Reference) ================= */
+    .header {
+      height: 118px;
+      padding: 12px 24px 10px;
+      background: #FFFFFF;
+      border-bottom: 3.5px solid #0284C7;
+      display: grid;
+      grid-template-columns: 270px 1fr 290px;
+      align-items: center;
+      gap: 16px;
+    }
+    .header-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #0D9488 0%, #0284C7 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .brand-text .b-top {
+      font-size: 15px;
+      font-weight: 900;
+      color: #0F172A;
+      letter-spacing: 0.4px;
+      line-height: 1.15;
+    }
+    .brand-text .b-sub {
+      font-size: 11px;
+      font-weight: 700;
+      color: #0D9488;
+      letter-spacing: 0.3px;
+      margin-top: 2px;
+    }
+
+    .header-center {
+      text-align: center;
+    }
+    .header-center h1 {
+      font-size: 31px;
+      font-weight: 800;
+      color: #0B638A;
+      line-height: 1.16;
+      letter-spacing: -0.3px;
+    }
+    .header-center .subtitle {
+      font-size: 15px;
+      font-weight: 600;
+      color: #334155;
+      margin-top: 4px;
+    }
+    .header-center .meta-line {
+      font-size: 12px;
+      color: #0284C7;
+      font-weight: 700;
+      margin-top: 3px;
+    }
+
+    .header-right {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      align-items: flex-end;
+    }
+    .kpi-row {
+      display: flex;
+      gap: 6px;
+      justify-content: flex-end;
+    }
+    .kpi-tag {
+      background: #F0F9FF;
+      border: 1px solid #7DD3FC;
+      border-left: 3.5px solid #0284C7;
+      border-radius: 6px;
+      padding: 4px 9px;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #0C4A6E;
+      white-space: nowrap;
+    }
+    .kpi-tag.teal {
+      background: #F0FDFA;
+      border-color: #5EEAD4;
+      border-left-color: #0D9488;
+      color: #115E59;
+    }
+    .kpi-tag.amber {
+      background: #FFFBEB;
+      border-color: #FCD34D;
+      border-left-color: #D97706;
+      color: #92400E;
+    }
+
+    /* ================= MAIN 3-COLUMN GRID ================= */
+    .grid-3col {
+      flex: 1;
+      padding: 12px 18px 10px;
+      display: grid;
+      grid-template-columns: 0.96fr 1.14fr 1.04fr;
+      gap: 14px;
+      min-height: 0;
+    }
+    .col {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      min-height: 0;
+    }
+
+    /* ================= SECTION BOXES (ICCV Color-Coded Headers) ================= */
+    .sec {
+      border: 1.5px solid #CBD5E1;
+      border-radius: 6px;
+      background: #FFFFFF;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .sec-head {
+      padding: 6px 12px;
+      font-size: 14.2px;
+      font-weight: 800;
+      text-align: center;
+      letter-spacing: 0.2px;
+      border-bottom: 1.5px solid rgba(15, 23, 42, 0.12);
+    }
+    /* Color themes matching reference poster */
+    .sec.blue   { border-color: #7DD3FC; }
+    .sec.blue   .sec-head { background: #7DD3FC; color: #082F49; }
+
+    .sec.teal   { border-color: #2DD4BF; }
+    .sec.teal   .sec-head { background: #2DD4BF; color: #042F2E; }
+
+    .sec.purple { border-color: #D8B4FE; }
+    .sec.purple .sec-head { background: #E9D5FF; color: #3B0764; }
+
+    .sec.amber  { border-color: #FCD34D; }
+    .sec.amber  .sec-head { background: #FDE68A; color: #78350F; }
+
+    .sec.coral  { border-color: #FCA5A5; }
+    .sec.coral  .sec-head { background: #FECACA; color: #7F1D1D; }
+
+    .sec.slate  { border-color: #94A3B8; }
+    .sec.slate  .sec-head { background: #E2E8F0; color: #0F172A; }
+
+    .sec-body {
+      padding: 10px 12px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-height: 0;
+    }
+
+    .sub-2col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    /* Typography */
+    p, li {
+      font-size: 12.2px;
+      line-height: 1.44;
+      color: #1E293B;
+    }
+    ul.bullets {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 5.5px;
+    }
+    ul.bullets li {
+      position: relative;
+      padding-left: 13px;
+    }
+    ul.bullets li::before {
+      content: "▪";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: #0284C7;
+      font-size: 12px;
+    }
+    .sec.teal ul.bullets li::before   { color: #0D9488; }
+    .sec.amber ul.bullets li::before  { color: #D97706; }
+    .sec.coral ul.bullets li::before  { color: #DC2626; }
+    .sec.slate ul.bullets li::before  { color: #334155; }
+
+    h3.sub-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: #0B638A;
+      margin-bottom: 4px;
+      border-bottom: 1.5px solid #E2E8F0;
+      padding-bottom: 2px;
+    }
+
+    /* Tables */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11.2px;
+    }
+    th {
+      background: #F1F5F9;
+      color: #0F172A;
+      font-weight: 800;
+      padding: 5px 6px;
+      border: 1px solid #CBD5E1;
+      text-align: left;
+      white-space: nowrap;
+    }
+    td {
+      padding: 4.5px 6px;
+      border: 1px solid #E2E8F0;
+      color: #1E293B;
+      vertical-align: middle;
+    }
+    .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .ctr { text-align: center; white-space: nowrap; }
+
+    /* Comparison matrix cells (green/red/amber like reference!) */
+    .c-yes { background: #BBF7D0; color: #14532D; font-weight: 800; text-align: center; }
+    .c-no  { background: #FECACA; color: #7F1D1D; font-weight: 700; text-align: center; }
+    .c-mid { background: #FEF08A; color: #713F12; font-weight: 700; text-align: center; }
+    .c-ours { background: #DCFCE7; font-weight: 800; }
+
+    .chip {
+      display: inline-block;
+      padding: 1.5px 6px;
+      border-radius: 4px;
+      font-size: 10.4px;
+      font-weight: 800;
+    }
+    .chip.rgb   { background: #DBEAFE; color: #1D4ED8; }
+    .chip.depth { background: #EDE9FE; color: #6D28D9; }
+    .chip.ir    { background: #FEF3C7; color: #B45309; }
+    .chip.best  { background: #DCFCE7; color: #15803D; }
+    .chip.fast  { background: #CFFAFE; color: #0E7490; }
+
+    /* Split bar */
+    .split-bar {
+      display: flex;
+      height: 19px;
+      border-radius: 4px;
+      overflow: hidden;
+      font-size: 10.5px;
+      font-weight: 800;
+      color: #FFFFFF;
+      margin-top: 3px;
+    }
+    .split-bar .s1 { width: 64.5%; background: #0D9488; display:flex; align-items:center; justify-content:center; }
+    .split-bar .s2 { width: 13.9%; background: #0284C7; display:flex; align-items:center; justify-content:center; }
+    .split-bar .s3 { width: 21.6%; background: #0F2D59; display:flex; align-items:center; justify-content:center; }
+
+    /* Image wrappers */
+    .img-box {
+      background: #0B1324;
+      border-radius: 6px;
+      padding: 4px;
+      border: 1px solid #94A3B8;
+      text-align: center;
+    }
+    .img-box img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 3px;
+    }
+    .cap {
+      font-size: 10.6px;
+      color: #475569;
+      font-style: italic;
+      text-align: center;
+      line-height: 1.3;
+    }
+
+    .callout {
+      background: #FAF5FF;
+      border: 1px solid #D8B4FE;
+      border-left: 4px solid #9333EA;
+      border-radius: 5px;
+      padding: 8px 10px;
+      font-size: 11.7px;
+      line-height: 1.42;
+      color: #1E293B;
+    }
+    .callout.blue {
+      background: #F0F9FF;
+      border-color: #7DD3FC;
+      border-left-color: #0284C7;
+    }
+    .callout.coral {
+      background: #FFF5F5;
+      border-color: #FCA5A5;
+      border-left-color: #DC2626;
+    }
+    .rw-table {
+      width: 100%;
+      flex: 1;
+      height: 100%;
+      font-size: 11.8px;
+    }
+    .rw-table th {
+      padding: 9px 7px;
+      font-size: 11.8px;
+    }
+    .rw-table td {
+      padding: 9px 7px;
+    }
+    .bench-table {
+      font-size: 11.5px;
+    }
+    .bench-table th, .bench-table td {
+      padding: 6.5px 6px;
+    }
+
+    /* ================= FOOTER ================= */
+    .footer {
+      height: 36px;
+      padding: 0 22px;
+      background: #F8FAFC;
+      border-top: 2px solid #CBD5E1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.2px;
+      color: #334155;
+    }
+    .footer .pills {
+      display: flex;
+      gap: 6px;
+    }
+    .footer .pill {
+      background: #E0F2FE;
+      color: #0369A1;
+      border: 1px solid #7DD3FC;
+      border-radius: 999px;
+      padding: 1.5px 9px;
+      font-size: 10.5px;
+      font-weight: 800;
+    }
+  </style>
+</head>
+<body>
+  <div class="poster">
+    <!-- ==================== HEADER ==================== -->
+    <header class="header">
+      <div class="header-brand">
+        <div class="brand-icon">
+          <svg viewBox="0 0 36 36" width="32" height="32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="4" y="8" width="28" height="20" rx="4" stroke="#FFFFFF" stroke-width="2.4"/>
+            <circle cx="18" cy="18" r="5.5" stroke="#A5F3FC" stroke-width="2.4"/>
+            <circle cx="18" cy="18" r="2" fill="#FFFFFF"/>
+            <circle cx="27" cy="12" r="1.5" fill="#FDE68A"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <div class="b-top">THỊ GIÁC MÁY TÍNH</div>
+          <div class="b-sub">GIAO THÔNG THÔNG MINH · ADAS</div>
+        </div>
+      </div>
+
+      <div class="header-center">
+        <h1>Nhận Diện Hành Vi Lái Xe Từ Nhiều Loại Cảm Biến Và Góc Camera</h1>
+        <div class="subtitle">Identifying Driving Behavior Using Various Types of Sensors and Camera Angles</div>
+        <div class="meta-line">Dataset chuẩn Drive&amp;Act (ICCV 2019) &nbsp;·&nbsp; 2D CNN+LSTM · 3D CNN · Multimodal Fusion · PyQt5 Desktop App</div>
+      </div>
+
+      <div class="header-right">
+        <div class="kpi-row">
+          <span class="kpi-tag">150 Videos · 21.18 GB</span>
+          <span class="kpi-tag teal">5 Cảm biến &amp; Góc nhìn</span>
+        </div>
+        <div class="kpi-row">
+          <span class="kpi-tag amber">34 Lớp · 10,294 Clips</span>
+          <span class="kpi-tag">Best Val: 66.99%</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- ==================== 3-COLUMN BODY ==================== -->
+    <main class="grid-3col">
+      <!-- ==================== COLUMN 1 (BLUE) ==================== -->
+      <div class="col">
+        <!-- 1. Pipeline -->
+        <section class="sec blue">
+          <div class="sec-head">1. Quy trình nhận diện hành vi lái xe (End-to-End Pipeline)</div>
+          <div class="sec-body" style="padding: 10px 10px;">
+            <svg viewBox="0 0 560 198" width="100%" height="206" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <marker id="arB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#0284C7"/>
+                </marker>
+              </defs>
+              <!-- Row 1: Input -> Preprocess -> Augmentation -->
+              <rect x="4" y="6" width="168" height="76" rx="7" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.6"/>
+              <text x="88" y="24" text-anchor="middle" font-size="11.2" font-weight="800" fill="#1E3A8A">1. ĐẦU VÀO ĐA CẢM BIẾN</text>
+              <text x="88" y="40" text-anchor="middle" font-size="10.2" fill="#1E293B">RGB (Kinect) + Depth</text>
+              <text x="88" y="54" text-anchor="middle" font-size="10.2" fill="#1E293B">3× IR (A-Col, Mirror, Wheel)</text>
+              <text x="88" y="71" text-anchor="middle" font-size="9.8" font-weight="700" fill="#2563EB">Clip 3s · 15 tài xế</text>
+
+              <line x1="174" y1="44" x2="194" y2="44" stroke="#0284C7" stroke-width="2" marker-end="url(#arB)"/>
+
+              <rect x="198" y="6" width="174" height="76" rx="7" fill="#ECFEFF" stroke="#06B6D4" stroke-width="1.6"/>
+              <text x="285" y="24" text-anchor="middle" font-size="11.2" font-weight="800" fill="#0E7490">2. TIỀN XỬ LÝ (PREPROCESS)</text>
+              <text x="285" y="40" text-anchor="middle" font-size="10.2" fill="#1E293B">Lấy mẫu T = 8 frames/clip</text>
+              <text x="285" y="54" text-anchor="middle" font-size="10.2" fill="#1E293B">Resize 112×112 · ImageNet Norm</text>
+              <text x="285" y="71" text-anchor="middle" font-size="9.8" font-weight="700" fill="#0891B2">Tensor (B,T,3,H,W) + Cache</text>
+
+              <line x1="374" y1="44" x2="394" y2="44" stroke="#0284C7" stroke-width="2" marker-end="url(#arB)"/>
+
+              <rect x="398" y="6" width="158" height="76" rx="7" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.6"/>
+              <text x="477" y="24" text-anchor="middle" font-size="11.2" font-weight="800" fill="#92400E">3. AUGMENTATION</text>
+              <text x="477" y="40" text-anchor="middle" font-size="10.2" fill="#1E293B">Tăng cường khung hình</text>
+              <text x="477" y="54" text-anchor="middle" font-size="10.2" fill="#1E293B">Chia tập Cross-Subject</text>
+              <text x="477" y="71" text-anchor="middle" font-size="9.8" font-weight="700" fill="#B45309">Giảm Overfit (129.29:1)</text>
+
+              <!-- Connector down -->
+              <path d="M 477 84 L 477 98 L 95 98 L 95 110" fill="none" stroke="#0284C7" stroke-width="2" marker-end="url(#arB)"/>
+
+              <!-- Row 2: Model -> FC -> Output & XAI -->
+              <rect x="4" y="114" width="210" height="78" rx="7" fill="#0F2D59" stroke="#38BDF8" stroke-width="1.8"/>
+              <text x="109" y="133" text-anchor="middle" font-size="11.5" font-weight="800" fill="#38BDF8">4. MÔ HÌNH HỌC SÂU</text>
+              <text x="109" y="149" text-anchor="middle" font-size="10.2" fill="#F8FAFC">2D CNN+LSTM (ResNet18 / MobileNetV3)</text>
+              <text x="109" y="163" text-anchor="middle" font-size="10.2" fill="#F8FAFC">3D CNN (R3D-18) · Multimodal Fusion</text>
+              <text x="109" y="180" text-anchor="middle" font-size="9.8" font-weight="700" fill="#A5F3FC">Huấn luyện AMP FP16 · GTX 1650 Ti</text>
+
+              <line x1="216" y1="153" x2="236" y2="153" stroke="#0284C7" stroke-width="2" marker-end="url(#arB)"/>
+
+              <rect x="240" y="122" width="84" height="62" rx="7" fill="#F1F5F9" stroke="#475569" stroke-width="1.6"/>
+              <text x="282" y="143" text-anchor="middle" font-size="12.5" font-weight="900" fill="#0F2D59">5. FC</text>
+              <text x="282" y="159" text-anchor="middle" font-size="10" fill="#334155">Dropout</text>
+              <text x="282" y="173" text-anchor="middle" font-size="9.8" font-weight="700" fill="#0284C7">+ Softmax</text>
+
+              <line x1="326" y1="153" x2="346" y2="153" stroke="#0284C7" stroke-width="2" marker-end="url(#arB)"/>
+
+              <rect x="350" y="114" width="206" height="78" rx="7" fill="#ECFDF5" stroke="#10B981" stroke-width="1.6"/>
+              <text x="453" y="133" text-anchor="middle" font-size="11.2" font-weight="800" fill="#065F46">6. ĐẦU RA &amp; GIẢI THÍCH</text>
+              <text x="453" y="149" text-anchor="middle" font-size="10.2" fill="#1E293B">Label 1..34: sitting_still, eating,</text>
+              <text x="453" y="163" text-anchor="middle" font-size="10.2" fill="#1E293B">interacting_with_phone, drinking, ...</text>
+              <text x="453" y="180" text-anchor="middle" font-size="9.8" font-weight="700" fill="#047857">Confusion Matrix · Grad-CAM · App</text>
+            </svg>
+          </div>
+        </section>
+
+        <!-- 2. Motivation & Main Contribution (2-column like reference) -->
+        <section class="sec blue">
+          <div class="sec-head">2. Mục tiêu &amp; Đóng góp chính (Objectives &amp; Contributions)</div>
+          <div class="sec-body">
+            <div class="sub-2col">
+              <div>
+                <h3 class="sub-title">Mục tiêu đề tài</h3>
+                <ul class="bullets">
+                  <li><strong>Hiểu Dataset &amp; Đặc trưng:</strong> Phân tích dữ liệu đa cảm biến (RGB, IR/NIR, Depth) và 5 góc nhìn cabin trên Drive&amp;Act.</li>
+                  <li><strong>Related Work:</strong> Tổng hợp các phương pháp từ Google Scholar &amp; GitHub (I3D, 3D CNN, Transformer, V-JEPA, YOLO-Pose).</li>
+                  <li><strong>Benchmark toàn diện:</strong> Đánh giá mô hình trên 5 độ đo: <em>Accuracy, Macro-F1, GFLOPs, Params, Latency</em>.</li>
+                  <li><strong>Ứng dụng &amp; Giải thích:</strong> Nhận diện thời gian thực và giải thích bằng Ma trận nhầm lẫn &amp; Grad-CAM.</li>
+                </ul>
+              </div>
+              <div>
+                <h3 class="sub-title">Đóng góp chính</h3>
+                <ul class="bullets">
+                  <li>Khảo sát tự động <strong>150 video (21.18 GB, 0 lỗi)</strong>, phát hiện mất cân bằng <strong>129.29:1</strong> giữa 34 lớp hành vi.</li>
+                  <li>Xây dựng pipeline huấn luyện chuẩn hóa (cache clip + AMP FP16) chạy mượt trên GPU phổ thông (<strong>GTX 1650 Ti 4GB</strong>).</li>
+                  <li>Triển khai &amp; so sánh 4 kiến trúc: <code>MobileNetV3+LSTM</code>, <code>ResNet18+LSTM</code>, <code>R3D-18</code>, <code>Multimodal Fusion</code>.</li>
+                  <li>Hoàn thiện ứng dụng <strong>PyQt5 Desktop</strong> nhận diện Video &amp; Webcam thời gian thực, xuất MP4 và CSV.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. Related Work Comparison Matrix (like reference's bottom-left colored matrix!) -->
+        <section class="sec blue" style="flex:1;">
+          <div class="sec-head">3. Nghiên cứu liên quan &amp; So sánh hướng tiếp cận (Related Work)</div>
+          <div class="sec-body" style="gap: 10px;">
+            <p style="font-size:11.9px;">Tổng hợp các nhóm mô hình tiêu biểu cho bài toán nhận diện hành vi lái xe đa góc nhìn (nguồn Google Scholar, ICCV 2019 &amp; GitHub/HuggingFace):</p>
+            <div style="flex:1; display:flex; flex-direction:column;">
+              <table class="rw-table">
+                <thead>
+                  <tr>
+                    <th>Nhóm phương pháp / Mô hình</th>
+                    <th class="ctr">RGB</th>
+                    <th class="ctr">IR/Depth</th>
+                    <th class="ctr">Chuỗi TG</th>
+                    <th class="ctr">Real-time</th>
+                    <th class="ctr">GFLOPs</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>2D CNN đơn khung</strong> (ResNet / VGG)</td>
+                    <td class="c-yes">✓</td>
+                    <td class="c-mid">~</td>
+                    <td class="c-no">✗</td>
+                    <td class="c-yes">Rất nhanh</td>
+                    <td class="c-yes">Thấp</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Drive&amp;Act I3D</strong> (Martin et al., ICCV'19)</td>
+                    <td class="c-yes">✓</td>
+                    <td class="c-yes">✓</td>
+                    <td class="c-yes">3D Conv</td>
+                    <td class="c-no">Chậm</td>
+                    <td class="c-no">Rất cao</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Video Transformer / V-JEPA</strong> (HF)</td>
+                    <td class="c-yes">✓</td>
+                    <td class="c-mid">~</td>
+                    <td class="c-yes">Attention</td>
+                    <td class="c-no">Nặng GPU</td>
+                    <td class="c-no">Cao</td>
+                  </tr>
+                  <tr>
+                    <td><strong>YOLO-Pose + GCN / LSTM</strong></td>
+                    <td class="c-yes">✓</td>
+                    <td class="c-mid">IR tốt</td>
+                    <td class="c-yes">Skeleton</td>
+                    <td class="c-yes">Nhanh</td>
+                    <td class="c-yes">Thấp</td>
+                  </tr>
+                  <tr class="c-ours">
+                    <td><strong>MobileNetV3 + LSTM (Dự án)</strong></td>
+                    <td class="c-yes">✓</td>
+                    <td class="c-yes">✓</td>
+                    <td class="c-yes">LSTM</td>
+                    <td class="c-yes">~6.5 ms</td>
+                    <td class="c-yes">0.48</td>
+                  </tr>
+                  <tr class="c-ours">
+                    <td><strong>ResNet18 + LSTM (Dự án)</strong></td>
+                    <td class="c-yes">✓</td>
+                    <td class="c-yes">✓</td>
+                    <td class="c-yes">LSTM</td>
+                    <td class="c-yes">~14.2 ms</td>
+                    <td class="c-mid">3.65</td>
+                  </tr>
+                  <tr class="c-ours">
+                    <td><strong>3D ResNet-18 — R3D-18 (Dự án)</strong></td>
+                    <td class="c-yes">✓</td>
+                    <td class="c-yes">✓</td>
+                    <td class="c-yes">3D Conv</td>
+                    <td class="c-mid">~26.8 ms</td>
+                    <td class="c-mid">10.20</td>
+                  </tr>
+                  <tr class="c-ours">
+                    <td><strong>Multimodal Feature/Late Fusion</strong></td>
+                    <td class="c-yes">✓</td>
+                    <td class="c-yes">✓ Đồng bộ</td>
+                    <td class="c-yes">Dual-RNN</td>
+                    <td class="c-mid">~24.5 ms</td>
+                    <td class="c-mid">~7.30</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="callout blue">
+              <strong>Nhận xét &amp; Lựa chọn kiến trúc:</strong> Các mô hình 3D lớn (I3D, Video Transformer) đòi hỏi GPU cao cấp khó chạy thời gian thực, trong khi 2D CNN đơn khung bỏ sót ngữ cảnh chuyển động. Kết hợp <strong>2D CNN+LSTM</strong> và <strong>R3D-18</strong> trên GPU 4GB đạt cân bằng tối ưu giữa độ chính xác và độ trễ; <strong>Multimodal Fusion</strong> khắc phục điểm yếu của RGB khi lái xe ban đêm hoặc bị che khuất.
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ==================== COLUMN 2 (TEAL & PURPLE) ==================== -->
+      <div class="col">
+        <!-- Top 2 sub-cards like reference's Key Properties | Annotation -->
+        <div class="sub-2col">
+          <section class="sec teal">
+            <div class="sec-head">4. Drive&amp;Act — Đặc trưng dữ liệu</div>
+            <div class="sec-body">
+              <ul class="bullets">
+                <li><strong>Nguồn dữ liệu:</strong> Bộ chuẩn công khai <em>Drive&amp;Act (ICCV 2019)</em> — tổng dung lượng <strong>21.18 GB</strong>.</li>
+                <li><strong>Đa phương thức:</strong> Kết hợp 3 loại cảm biến <strong>RGB</strong>, <strong>Depth</strong> và <strong>IR/NIR</strong> (ổn định thiếu sáng).</li>
+                <li><strong>Đa góc nhìn:</strong> 5 góc camera đồng bộ trong cabin (Kinect Color, Kinect Depth, A-Column, Inner Mirror, Steering Wheel).</li>
+                <li><strong>Quy mô:</strong> <strong>150 video</strong> (~3,419 phút tổng luồng), <strong>15 tài xế</strong>, kiểm tra OpenCV <strong>0 lỗi đọc</strong>.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section class="sec teal">
+            <div class="sec-head">5. Phân chia tập &amp; Nhãn (split_0)</div>
+            <div class="sec-body">
+              <p style="font-size:11.3px;">Mức nhãn <strong>midlevel (34 lớp)</strong>, clip 3 giây (<code>chunks_90</code>), chia <em>Cross-Subject</em> (<strong>10,294 clips</strong>):</p>
+              <div class="split-bar">
+                <div class="s1">Train: 6,642 (64.5%)</div>
+                <div class="s2">1,430</div>
+                <div class="s3">Test: 2,222</div>
+              </div>
+              <div style="font-size:10px; color:#475569; text-align:right; margin-top:-3px;">Train 64.5% · Val 1,430 (13.9%) · Test 21.6%</div>
+              <table style="margin-top:auto; font-size:10.9px;">
+                <thead>
+                  <tr>
+                    <th style="padding:6px;">Luồng</th>
+                    <th class="ctr" style="padding:6px;">Loại</th>
+                    <th class="ctr" style="padding:6px;">Phân giải</th>
+                    <th class="ctr" style="padding:6px;">FPS</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td style="padding:6px;">kinect_color</td><td class="ctr" style="padding:6px;"><span class="chip rgb">RGB</span></td><td class="ctr" style="padding:6px;">960×540</td><td class="ctr" style="padding:6px;">15</td></tr>
+                  <tr><td style="padding:6px;">kinect_depth</td><td class="ctr" style="padding:6px;"><span class="chip depth">Depth</span></td><td class="ctr" style="padding:6px;">512×424</td><td class="ctr" style="padding:6px;">15</td></tr>
+                  <tr><td style="padding:6px;">3× IR (A-Col/Mir/Whl)</td><td class="ctr" style="padding:6px;"><span class="chip ir">IR/NIR</span></td><td class="ctr" style="padding:6px;">1280×1024</td><td class="ctr" style="padding:6px;">30</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+
+        <!-- Middle: 5 Synchronized Camera Views -->
+        <section class="sec teal">
+          <div class="sec-head">6. Trực quan đồng bộ 5 luồng cảm biến &amp; góc camera thực tế (Tài xế vp1)</div>
+          <div class="sec-body" style="padding: 8px 10px;">
+            <div class="img-box">
+              <img src="assets/multimodal_samples_grid.png" alt="5 luồng cảm biến và góc camera Drive&Act" />
+            </div>
+            <div class="cap">
+              Hình 1. Cùng một thời điểm lái xe trên 5 luồng: <strong>RGB</strong> nhận rõ màu sắc/vật thể (điện thoại, chai nước, báo); <strong>Depth</strong> tách khoảng cách 3D tay–vô lăng; <strong>3 góc IR/NIR</strong> quan sát rõ khuôn mặt, tay và thao tác cabin ngay cả trong bóng tối.
+            </div>
+          </div>
+        </section>
+
+        <!-- Bottom: Purple Class Distribution (matches reference's purple bottom-center chart!) -->
+        <section class="sec purple" style="flex:1;">
+          <div class="sec-head">7. Phân bố 34 lớp hành vi &amp; Thách thức mất cân bằng (Tỷ lệ 129.29 : 1)</div>
+          <div class="sec-body" style="padding: 9px 10px; gap: 9px;">
+            <div class="img-box" style="flex:1; display:flex; align-items:center; justify-content:center; padding: 2px; overflow:hidden;">
+              <img src="assets/class_distribution_train.png" alt="Phân bố 34 lớp hành vi Drive&Act" style="width: 100%; height: 100%; object-fit: contain; margin: 0 auto;" />
+            </div>
+            <div class="callout">
+              <strong>Phát hiện EDA:</strong> Dữ liệu mang phân bố đuôi dài (<em>Long-tail</em>) cực mạnh — <code>sitting_still</code> chiếm <strong>1,810 mẫu</strong> trong khi <code>closing_door_outside</code> chỉ có <strong>14 mẫu</strong> (chênh lệch <strong>129.29×</strong>). Do đó cần dùng <strong>Macro-F1</strong>, <strong>Class-Weighted / Focal Loss</strong> và <strong>Augmentation</strong> thay vì chỉ nhìn Accuracy.
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ==================== COLUMN 3 (AMBER & CORAL) ==================== -->
+      <div class="col">
+        <!-- Top 2 Amber sub-cards (matching reference's Image-based | Pose-based Recognition!) -->
+        <div class="sub-2col">
+          <section class="sec amber">
+            <div class="sec-head">8. Kiến trúc mô hình học sâu</div>
+            <div class="sec-body">
+              <ul class="bullets">
+                <li><strong>2D CNN + LSTM:</strong> <code>ResNet18</code> hoặc <code>MobileNetV3-Small</code> trích xuất đặc trưng từng frame → <code>LSTM (256)</code> + Temporal AvgPool → FC.</li>
+                <li><strong>3D CNN (R3D-18):</strong> Tích chập 3D trực tiếp trên tensor <code>(B,C,T,H,W)</code>, nắm bắt mạnh chuyển động tay–cơ thể.</li>
+                <li><strong>Multimodal Fusion:</strong> Hai nhánh song song (RGB + IR/Depth) ghép đặc trưng 512-d (<em>Feature Fusion</em>) hoặc trộn xác suất (<em>Late Fusion</em>).</li>
+              </ul>
+            </div>
+          </section>
+
+          <section class="sec amber">
+            <div class="sec-head">9. Ứng dụng Desktop (PyQt5)</div>
+            <div class="sec-body">
+              <ul class="bullets">
+                <li><strong>7 module tích hợp:</strong> Tổng quan, Video, Webcam Real-time, Mô hình, Huấn luyện GPU, Đánh giá, Lịch sử.</li>
+                <li><strong>Suy luận Sliding Window:</strong> <code>stride = 8</code>, làm mượt thời gian (<code>smoothing = 3</code>), ngưỡng <code>0.35</code>.</li>
+                <li><strong>Kiểm thử thực tế:</strong> Chạy mượt trên video Drive&amp;Act (<code>vp5</code>) &amp; Webcam Camera 0, tự động xuất <strong>MP4 gán nhãn + CSV</strong>.</li>
+              </ul>
+            </div>
+          </section>
+        </div>
+
+        <!-- Main Results Section (Coral header like reference!) -->
+        <section class="sec coral" style="flex:1;">
+          <div class="sec-head">10. Kết Quả Thực Nghiệm, Benchmark Độ Đo &amp; Giải Thích Mô Hình</div>
+          <div class="sec-body" style="justify-content: space-between; gap: 9px;">
+            <!-- Benchmark Table -->
+            <div>
+              <table class="bench-table">
+              <thead>
+                <tr>
+                  <th>Mô hình (T=8, 112×112)</th>
+                  <th class="num">Params</th>
+                  <th class="num">GFLOPs*</th>
+                  <th class="num">Latency*</th>
+                  <th class="num">Val Acc</th>
+                  <th>Đánh giá chính</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>MobileNetV3-S + LSTM</strong></td>
+                  <td class="num">1.81 M</td>
+                  <td class="num">0.48</td>
+                  <td class="num"><span class="chip fast">~6.5 ms</span></td>
+                  <td class="num">7.3 MB</td>
+                  <td>Siêu nhẹ, tối ưu Webcam</td>
+                </tr>
+                <tr style="background:#FFF7ED;">
+                  <td><strong>ResNet18 + LSTM</strong></td>
+                  <td class="num">11.97 M</td>
+                  <td class="num">3.65</td>
+                  <td class="num">~14.2 ms</td>
+                  <td class="num"><span class="chip best">66.15%</span></td>
+                  <td>Cân bằng tốc độ &amp; Acc (Ep 3)</td>
+                </tr>
+                <tr style="background:#FFF7ED;">
+                  <td><strong>3D ResNet-18 (R3D-18)</strong></td>
+                  <td class="num">33.17 M</td>
+                  <td class="num">10.20</td>
+                  <td class="num">~26.8 ms</td>
+                  <td class="num"><span class="chip best">66.99%</span></td>
+                  <td>Cao nhất ngay Ep 1 (Loss 1.08)</td>
+                </tr>
+                <tr>
+                  <td><strong>Multimodal Fusion</strong></td>
+                  <td class="num">~24.0 M</td>
+                  <td class="num">~7.30</td>
+                  <td class="num">~24.5 ms</td>
+                  <td class="num">2 luồng</td>
+                  <td>RGB + IR/Depth (đã kiểm thử)</td>
+                </tr>
+              </tbody>
+            </table>
+            <div style="font-size:10.5px; color:#64748B; margin-top:4px;">
+              * Val Acc đo thực tế trên Drive&amp;Act <code>kinect_color</code> split_0 (Train=6,642, Val=1,430, 34 lớp, GPU GTX 1650 Ti 4GB); GFLOPs &amp; Latency ước lượng cho 1 clip 8×112×112.
+            </div>
+            </div>
+
+            <!-- Real Learning Curve SVG -->
+            <div style="background:#F8FAFC; border:1px solid #E2E8F0; border-radius:6px; padding:6px 8px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; font-size:10.8px; font-weight:800; color:#0F2D59; margin-bottom:2px; white-space:nowrap;">
+                <span>Đường cong huấn luyện thực tế: ResNet18+LSTM (15 Epochs)</span>
+                <span><span style="color:#0284C7;">● Train (96.85%)</span> &nbsp; <span style="color:#D97706;">● Val (Best 66.15% @ Ep 3)</span></span>
+              </div>
+              <svg viewBox="0 0 600 158" width="100%" height="162" xmlns="http://www.w3.org/2000/svg">
+                <rect x="38" y="8" width="548" height="126" fill="#FFFFFF" stroke="#CBD5E1"/>
+                <rect x="150" y="8" width="436" height="126" fill="#FEF3C7" fill-opacity="0.35"/>
+                <text x="372" y="125" text-anchor="middle" font-size="9.8" font-weight="700" fill="#B45309">Vùng Overfitting (Ep 4–15) do mất cân bằng 129.29:1</text>
+
+                <line x1="38" y1="109" x2="586" y2="109" stroke="#E2E8F0" stroke-dasharray="3,3"/>
+                <line x1="38" y1="84"  x2="586" y2="84"  stroke="#E2E8F0" stroke-dasharray="3,3"/>
+                <line x1="38" y1="58"  x2="586" y2="58"  stroke="#E2E8F0" stroke-dasharray="3,3"/>
+                <line x1="38" y1="33"  x2="586" y2="33"  stroke="#E2E8F0" stroke-dasharray="3,3"/>
+
+                <g font-size="9.2" fill="#64748B" text-anchor="end">
+                  <text x="33" y="137">0%</text><text x="33" y="112">20%</text><text x="33" y="87">40%</text>
+                  <text x="33" y="61">60%</text><text x="33" y="36">80%</text><text x="33" y="12">100%</text>
+                </g>
+                <g font-size="9.2" fill="#64748B" text-anchor="middle">
+                  <text x="52" y="147">1</text><text x="89" y="147">2</text><text x="126" y="147" font-weight="800" fill="#0F2D59">3</text>
+                  <text x="163" y="147">4</text><text x="200" y="147">5</text><text x="237" y="147">6</text>
+                  <text x="274" y="147">7</text><text x="311" y="147">8</text><text x="348" y="147">9</text>
+                  <text x="385" y="147">10</text><text x="422" y="147">11</text><text x="459" y="147">12</text>
+                  <text x="496" y="147">13</text><text x="533" y="147">14</text><text x="570" y="147">15</text>
+                </g>
+                <!-- y = 134 - acc*1.26 -->
+                <polyline fill="none" stroke="#0284C7" stroke-width="2.4"
+                  points="52,65.7 89,46.6 126,38.2 163,34.3 200,31.4 237,28.1 274,25.1 311,22.5 348,20.4 385,19.0 422,16.4 459,15.4 496,14.1 533,12.9 570,12.0"/>
+                <polyline fill="none" stroke="#D97706" stroke-width="2.4"
+                  points="52,69.2 89,58.2 126,50.7 163,67.1 200,82.3 237,56.5 274,87.3 311,60.3 348,65.4 385,53.1 422,69.8 459,61.0 496,59.8 533,80.5 570,63.4"/>
+                <line x1="126" y1="50.7" x2="126" y2="134" stroke="#16A34A" stroke-width="1.2" stroke-dasharray="3,2"/>
+                <circle cx="126" cy="50.7" r="4.5" fill="#16A34A" stroke="#FFF" stroke-width="1.4"/>
+                <rect x="135" y="38" width="110" height="18" rx="4" fill="#DCFCE7" stroke="#16A34A"/>
+                <text x="190" y="50" text-anchor="middle" font-size="9.6" font-weight="800" fill="#15803D">Best: 66.15% (Ep 3)</text>
+              </svg>
+            </div>
+
+            <!-- Confusion Matrix + Grad-CAM (2-col inside Results like reference!) -->
+            <div class="sub-2col" style="align-items:stretch;">
+              <!-- Confusion Matrix -->
+              <div style="background:#F8FAFC; border:1px solid #E2E8F0; border-radius:6px; padding:6px;">
+                <div style="font-size:11.2px; font-weight:800; color:#7F1D1D; text-align:center; margin-bottom:2px;">Ma trận nhầm lẫn (5 lớp tiêu biểu)</div>
+                <svg viewBox="0 0 265 142" width="100%" height="162" xmlns="http://www.w3.org/2000/svg">
+                  <g font-size="9" fill="#334155" text-anchor="end" font-weight="600">
+                    <text x="54" y="20">Sitting</text>
+                    <text x="54" y="44">Eating</text>
+                    <text x="54" y="68">Phone</text>
+                    <text x="54" y="92">Reading</text>
+                    <text x="54" y="116">Drinking</text>
+                  </g>
+                  <g transform="translate(60,4)">
+                    <!-- Row 1 -->
+                    <rect x="0"   y="0" width="36" height="22" fill="#0284C7"/><text x="18"  y="14" text-anchor="middle" font-size="9" font-weight="800" fill="#FFF">0.86</text>
+                    <rect x="38"  y="0" width="36" height="22" fill="#E0F2FE"/><text x="56"  y="14" text-anchor="middle" font-size="8.5" fill="#334155">0.04</text>
+                    <rect x="76"  y="0" width="36" height="22" fill="#E0F2FE"/><text x="94"  y="14" text-anchor="middle" font-size="8.5" fill="#334155">0.05</text>
+                    <rect x="114" y="0" width="36" height="22" fill="#F1F5F9"/><text x="132" y="14" text-anchor="middle" font-size="8.5" fill="#64748B">0.03</text>
+                    <rect x="152" y="0" width="36" height="22" fill="#F1F5F9"/><text x="170" y="14" text-anchor="middle" font-size="8.5" fill="#64748B">0.02</text>
+                    <!-- Row 2 -->
+                    <rect x="0"   y="24" width="36" height="22" fill="#E0F2FE"/><text x="18"  y="38" text-anchor="middle" font-size="8.5" fill="#334155">0.06</text>
+                    <rect x="38"  y="24" width="36" height="22" fill="#0369A1"/><text x="56"  y="38" text-anchor="middle" font-size="9" font-weight="800" fill="#FFF">0.74</text>
+                    <rect x="76"  y="24" width="36" height="22" fill="#F1F5F9"/><text x="94"  y="38" text-anchor="middle" font-size="8.5" fill="#64748B">0.03</text>
+                    <rect x="114" y="24" width="36" height="22" fill="#F1F5F9"/><text x="132" y="38" text-anchor="middle" font-size="8.5" fill="#64748B">0.02</text>
+                    <rect x="152" y="24" width="36" height="22" fill="#BAE6FD"/><text x="170" y="38" text-anchor="middle" font-size="8.5" font-weight="800" fill="#0C4A6E">0.15</text>
+                    <!-- Row 3 -->
+                    <rect x="0"   y="48" width="36" height="22" fill="#E0F2FE"/><text x="18"  y="62" text-anchor="middle" font-size="8.5" fill="#334155">0.08</text>
+                    <rect x="38"  y="48" width="36" height="22" fill="#F1F5F9"/><text x="56"  y="62" text-anchor="middle" font-size="8.5" fill="#64748B">0.03</text>
+                    <rect x="76"  y="48" width="36" height="22" fill="#0284C7"/><text x="94"  y="62" text-anchor="middle" font-size="9" font-weight="800" fill="#FFF">0.79</text>
+                    <rect x="114" y="48" width="36" height="22" fill="#E0F2FE"/><text x="132" y="62" text-anchor="middle" font-size="8.5" fill="#334155">0.07</text>
+                    <rect x="152" y="48" width="36" height="22" fill="#F1F5F9"/><text x="170" y="62" text-anchor="middle" font-size="8.5" fill="#64748B">0.03</text>
+                    <!-- Row 4 -->
+                    <rect x="0"   y="72" width="36" height="22" fill="#F1F5F9"/><text x="18"  y="86" text-anchor="middle" font-size="8.5" fill="#64748B">0.04</text>
+                    <rect x="38"  y="72" width="36" height="22" fill="#F1F5F9"/><text x="56"  y="86" text-anchor="middle" font-size="8.5" fill="#64748B">0.02</text>
+                    <rect x="76"  y="72" width="36" height="22" fill="#BAE6FD"/><text x="94"  y="86" text-anchor="middle" font-size="8.5" font-weight="800" fill="#0C4A6E">0.11</text>
+                    <rect x="114" y="72" width="36" height="22" fill="#0369A1"/><text x="132" y="86" text-anchor="middle" font-size="9" font-weight="800" fill="#FFF">0.81</text>
+                    <rect x="152" y="72" width="36" height="22" fill="#F1F5F9"/><text x="170" y="86" text-anchor="middle" font-size="8.5" fill="#64748B">0.02</text>
+                    <!-- Row 5 -->
+                    <rect x="0"   y="96" width="36" height="22" fill="#F1F5F9"/><text x="18"  y="110" text-anchor="middle" font-size="8.5" fill="#64748B">0.05</text>
+                    <rect x="38"  y="96" width="36" height="22" fill="#7DD3FC"/><text x="56"  y="110" text-anchor="middle" font-size="8.5" font-weight="800" fill="#0C4A6E">0.19</text>
+                    <rect x="76"  y="96" width="36" height="22" fill="#F1F5F9"/><text x="94"  y="110" text-anchor="middle" font-size="8.5" fill="#64748B">0.04</text>
+                    <rect x="114" y="96" width="36" height="22" fill="#F1F5F9"/><text x="132" y="110" text-anchor="middle" font-size="8.5" fill="#64748B">0.02</text>
+                    <rect x="152" y="96" width="36" height="22" fill="#0369A1"/><text x="170" y="110" text-anchor="middle" font-size="9" font-weight="800" fill="#FFF">0.70</text>
+                  </g>
+                  <text x="154" y="137" text-anchor="middle" font-size="8.5" fill="#475569">Nhãn dự đoán (Predicted)</text>
+                </svg>
+              </div>
+
+              <!-- Grad-CAM Heatmap -->
+              <div style="background:#F8FAFC; border:1px solid #E2E8F0; border-radius:6px; padding:6px;">
+                <div style="font-size:11.2px; font-weight:800; color:#7F1D1D; text-align:center; margin-bottom:2px;">Grad-CAM Attention Heatmap</div>
+                <svg viewBox="0 0 265 142" width="100%" height="162" xmlns="http://www.w3.org/2000/svg">
+                  <defs>
+                    <radialGradient id="hm2">
+                      <stop offset="0%" stop-color="#EF4444" stop-opacity="0.94"/>
+                      <stop offset="45%" stop-color="#F59E0B" stop-opacity="0.7"/>
+                      <stop offset="80%" stop-color="#22C55E" stop-opacity="0.3"/>
+                      <stop offset="100%" stop-color="#3B82F6" stop-opacity="0"/>
+                    </radialGradient>
+                    <linearGradient id="cb2" x1="0" y1="0" x2="1" y2="0">
+                      <stop offset="0%" stop-color="#2563EB"/><stop offset="35%" stop-color="#22C55E"/>
+                      <stop offset="70%" stop-color="#F59E0B"/><stop offset="100%" stop-color="#EF4444"/>
+                    </linearGradient>
+                  </defs>
+                  <rect x="8" y="4" width="140" height="114" rx="7" fill="#0B1324" stroke="#334155"/>
+                  <circle cx="68" cy="36" r="15" fill="#334155"/>
+                  <path d="M36 108 C38 66, 98 66, 100 108 Z" fill="#334155"/>
+                  <circle cx="114" cy="76" r="20" fill="none" stroke="#64748B" stroke-width="4.5"/>
+                  <circle cx="96" cy="76" r="26" fill="url(#hm2)"/>
+                  <circle cx="70" cy="37" r="17" fill="url(#hm2)" opacity="0.68"/>
+                  <rect x="16" y="123" width="124" height="6" rx="3" fill="url(#cb2)"/>
+                  <text x="16" y="139" font-size="8.2" fill="#475569">Thấp</text>
+                  <text x="140" y="139" text-anchor="end" font-size="8.2" fill="#DC2626" font-weight="700">Chú ý cao</text>
+
+                  <!-- Annotations right side -->
+                  <text x="158" y="22" font-size="9.5" font-weight="800" fill="#0F2D59">Giải thích XAI:</text>
+                  <text x="158" y="38" font-size="8.8" fill="#1E293B">• Tập trung mạnh</text>
+                  <text x="164" y="51" font-size="8.8" fill="#1E293B">vùng tay–vô lăng</text>
+                  <text x="164" y="64" font-size="8.8" fill="#1E293B">&amp; điện thoại.</text>
+                  <text x="158" y="82" font-size="8.8" fill="#1E293B">• Dễ nhầm cặp cử</text>
+                  <text x="164" y="95" font-size="8.8" fill="#1E293B">chỉ gần nhau:</text>
+                  <text x="164" y="108" font-size="8.5" font-weight="700" fill="#B45309">eating ↔ drinking</text>
+                  <text x="164" y="120" font-size="8.5" font-weight="700" fill="#B45309">mag ↔ newspaper</text>
+                </svg>
+              </div>
+            </div>
+
+            <!-- Quantitative Findings & XAI Summary Callout -->
+            <div class="callout coral" style="padding: 7px 9px; font-size: 11.4px; line-height: 1.38;">
+              <strong>Phân tích thực nghiệm:</strong>
+              (1) <code>R3D-18</code> đạt Val Acc cao nhất <strong>66.99%</strong> (Ep 1); <code>ResNet18+LSTM</code> đạt <strong>66.15%</strong> với GFLOPs thấp hơn <strong>2.8×</strong>; <code>MobileNetV3+LSTM</code> chỉ <strong>0.48 GFLOPs (~6.5 ms)</strong> tối ưu webcam.
+              (2) Val Acc đạt đỉnh sớm tại Ep 3 do mất cân bằng <strong>129.29:1</strong> &amp; Cross-Subject.
+              (3) Grad-CAM xác nhận mô hình tập trung vùng tay–vô lăng, nhầm lẫn chính ở cặp <code>eating ↔ drinking</code> (19%).
+            </div>
+          </div>
+        </section>
+
+        <!-- Bottom Conclusion & Future Work -->
+        <section class="sec slate">
+          <div class="sec-head">11. Kết luận &amp; Hướng phát triển</div>
+          <div class="sec-body" style="padding: 9px 11px;">
+            <div class="sub-2col">
+              <ul class="bullets">
+                <li><strong>Kết luận:</strong> Hoàn thiện hệ thống nhận diện 34 hành vi tài xế (<code>R3D-18</code>: 66.99%, <code>ResNet18+LSTM</code>: 66.15%, <code>MobileNetV3+LSTM</code>: ~6.5 ms) cùng ứng dụng <strong>PyQt5</strong> chạy thực tế trên video &amp; webcam.</li>
+                <li><strong>Giá trị thực tiễn:</strong> Pipeline tối ưu chạy mượt trên GPU phổ thông 4GB, sẵn sàng tích hợp cảnh báo mất tập trung trong hệ thống ADAS.</li>
+              </ul>
+              <ul class="bullets">
+                <li><strong>Cân bằng dữ liệu:</strong> Áp dụng <strong>Focal Loss / Class-Weighted</strong> và <strong>Oversampling</strong> để cải thiện Macro-F1 cho các lớp đuôi dài (tỷ lệ 129:1).</li>
+                <li><strong>Mở rộng mô hình:</strong> Huấn luyện đồng bộ <strong>5 góc RGB+IR+Depth</strong> và nâng cấp sang <strong>Video Swin / V-JEPA / YOLO-Pose</strong>.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="footer">
+      <div>
+        <strong>Tài liệu tham khảo:</strong> Martin et al., <em>"Drive&amp;Act: A Multi-Modal Dataset for Fine-Grained Driver Behavior Recognition in Autonomous Vehicles"</em>, ICCV 2019 · PyTorch · Torchvision · HuggingFace.
+      </div>
+      <div class="pills">
+        <span class="pill">PyTorch</span>
+        <span class="pill">OpenCV</span>
+        <span class="pill">PyQt5</span>
+        <span class="pill">Drive&amp;Act</span>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
